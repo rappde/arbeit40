@@ -1,0 +1,1694 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#000000">
+<title>Arbeit 4.0</title>
+<meta name="description" content="Europa, März 2040. Du entscheidest Konflikte zwischen KI-Agenten – und verlässt dein Zimmer nie. Ein 3D-Browserspiel über die Zukunft der Arbeit.">
+<meta property="og:title" content="Arbeit 4.0">
+<meta property="og:description" content="Europa, März 2040. Du entscheidest Konflikte zwischen KI-Agenten – und verlässt dein Zimmer nie.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Crect x='6' y='7' width='20' height='13' fill='%23dedcd5'/%3E%3Crect x='6' y='7' width='7' height='3' fill='%23b3261e'/%3E%3Crect x='14' y='20' width='4' height='4' fill='%23555'/%3E%3Crect x='10' y='24' width='12' height='2' fill='%23555'/%3E%3C/svg%3E">
+<style> * { box-sizing:border-box; } html,body { margin:0; height:100%; overflow:hidden; background:#000; color:#fff; font-family: "Segoe UI", Arial, sans-serif; touch-action:none; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; } .touch-only { display:none !important; } body.touch .touch-only { display:revert !important; } body.touch .desk-only { display:none !important; } body.touch #hud { bottom:auto; top:calc(12px + env(safe-area-inset-top)); left:calc(16px + env(safe-area-inset-left)); } body.touch #prompt { display:none !important; } #stick { position:fixed; left:calc(28px + env(safe-area-inset-left)); bottom:calc(28px + env(safe-area-inset-bottom)); width:130px; height:130px; border-radius:50%; border:2px solid rgba(255,255,255,.3); background:rgba(255,255,255,.05); } #knob { position:absolute; left:50%; top:50%; width:56px; height:56px; margin:-28px 0 0 -28px; border-radius:50%; background:rgba(255,255,255,.35); } #act { position:fixed; right:calc(24px + env(safe-area-inset-right)); bottom:calc(36px + env(safe-area-inset-bottom)); min-width:96px; min-height:52px; border:1px solid #96948a; border-radius:3px; background:#282927; color:#f2efe6; font:inherit; padding:0 15px; } #act:active { background:#42433e; } .rowbtns { margin-top:16px; display:flex; gap:12px; } .rowbtns button { min-width:60px; min-height:44px; font:inherit; font-size:18px; background:#282927; color:#e7e4dc; border:1px solid #62625b; border-radius:2px; } .rowbtns button:disabled { opacity:.4; } #settings { margin-top:30px; display:flex; gap:12px; flex-wrap:wrap; justify-content:center; } #settings button { background:#161715; border:1px solid #575850; color:#dedcd5; font:inherit; font-size:14px; min-height:44px; padding:9px 14px; border-radius:2px; cursor:pointer; } #settings button[aria-pressed="true"] { border-color:#a29f92; } canvas { display:block; } canvas.glitchy { filter:saturate(.58) contrast(1.08); transform:translateX(3px); } .hidden { display:none !important; } #vignette { position:fixed; inset:0; pointer-events:none; background:radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,.6) 100%); transition:opacity 1s; } #grain { position:fixed; inset:0; pointer-events:none; opacity:.07; mix-blend-mode:overlay; } .lid { position:fixed; left:0; right:0; height:51%; background:#000; pointer-events:none; transition:transform .6s ease-in-out; } #lidT { top:0; transform:translateY(-100%); border-radius:0 0 50% 50% / 0 0 12% 12%; } #lidB { bottom:0; transform:translateY(100%); border-radius:50% 50% 0 0 / 12% 12% 0 0; } #hud { position:fixed; left:22px; bottom:18px; font-size:15px; opacity:.85; pointer-events:none; text-shadow:0 1px 4px #000; word-spacing:2px; } #hud span { margin-right:22px; } #dot { position:fixed; left:50%; top:50%; width:4px; height:4px; margin:-2px 0 0 -2px; border-radius:50%; background:#fff; opacity:.6; pointer-events:none; } #prompt { position:fixed; left:50%; top:calc(50% + 26px); transform:translateX(-50%); font-size:15px; text-shadow:0 1px 4px #000; pointer-events:none; white-space:nowrap; } #prompt i { font-style:normal; display:inline-block; width:22px; height:22px; line-height:21px; text-align:center; border:1.5px solid #fff; border-radius:4px; margin-right:8px; font-size:13px; } #toast { position:fixed; left:50%; bottom:70px; transform:translateX(-50%); font-size:17px; text-align:center; text-shadow:0 1px 6px #000, 0 0 2px #000; pointer-events:none; transition:opacity .5s; max-width:90vw; } #vrtimer { position:fixed; top:18px; left:50%; transform:translateX(-50%); font-size:22px; color:#123; opacity:.7; pointer-events:none; } #glitch { position:fixed; inset:0; pointer-events:none; opacity:0; mix-blend-mode:difference; background:repeating-linear-gradient(0deg,#c8c4b8 0 1px,transparent 1px 5px); } #glitch.on { opacity:.22; } #fade { position:fixed; inset:0; background:#000; opacity:0; pointer-events:none; transition:opacity .7s; display:flex; align-items:center; justify-content:center; text-align:center; } #fade p { color:#888; } .screen { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; background:#000; padding:20px; } .screen h1 { font-weight:300; font-size:clamp(34px, 8vw, 64px); letter-spacing:.09em; margin:0 0 10px; } .screen p { color:#999; margin:6px 0; max-width:520px; line-height:1.6; } .screen .small { position:absolute; bottom:24px; font-size:13px; color:#555; } .screen .go { margin-top:34px; color:#ddd9cc; padding:8px 0; border-top:1px solid #5b5b51; min-width:112px; } #pause { background:rgba(0,0,0,.7); cursor:pointer; } #start { cursor:pointer; } #notebox, #diary { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; flex-direction:column; background:rgba(0,0,0,.55); } .note { background:#efe6c8; color:#2a2416; font-family:"Segoe Print","Comic Sans MS",cursive; font-size:21px; padding:30px 34px; width:min(380px,88vw); transform:rotate(-2deg); line-height:1.55; box-shadow:0 10px 40px #000; } .book { background:#f3ecd8; color:#2b2418; font-family:"Segoe Print","Comic Sans MS",cursive; font-size:22px; width:min(420px,88vw); min-height:300px; padding:36px 40px; line-height:1.6; border-left:14px solid #6b2a22; box-shadow:0 10px 40px #000; } #notebox small, #diary small { margin-top:22px; opacity:.6; font-size:14px; white-space:pre; } #end p.stats { font-size:13px; color:#666; margin-top:28px; } #end button { margin-top:30px; background:none; border:none; color:#ccc; font:inherit; font-size:16px; text-decoration:underline; cursor:pointer; }
+#receipt { position:fixed; inset:0; display:grid; place-content:center; justify-items:center; background:#000b; padding:16px; }
+#pause { z-index:1; }
+.receipt { width:min(480px, 94vw); max-height:72vh; max-height:72dvh; overflow:auto; touch-action:pan-y; background:#e2ded1; color:#22211f; padding:clamp(14px, 3vw, 26px); box-shadow:0 12px 32px #000; }
+.receipt h2 { font-size:clamp(16px, 3.5vw, 23px); letter-spacing:.06em; margin:0 0 6px; }
+.receipt p { margin:6px 0 10px; }
+.receipt table { width:100%; border-collapse:collapse; text-align:left; font-size:clamp(12px, 2.4vw, 15px); }
+.receipt td, .receipt th { border-top:1px solid #b8b2a5; padding:6px 4px; }
+.receipt td:first-child, .receipt th:first-child { padding-left:0; }
+.receipt td:nth-child(2), .receipt th:nth-child(2) { white-space:nowrap; text-align:right; padding-right:12px; }
+#receipt-hint { margin-top:12px; color:#ddd; }
+#receipt .rowbtns { margin-top:8px; }
+#dot.ready { opacity:1; outline:1px solid #e8e4d7; outline-offset:3px; }
+#pcbtns { position:fixed; right:0; bottom:calc(6px + env(safe-area-inset-bottom)); left:0; padding:0 12px; }
+#pc-actions, #pc-tools { display:flex; justify-content:center; gap:8px; max-width:790px; margin:auto; }
+#pc-actions:empty, #pc-tools:empty { display:none; }
+#pc-actions button { flex:1 1 0; min-width:0; max-width:330px; min-height:50px; padding:6px; border:1px solid #aaa79b; border-radius:2px; background:#e2ded1; color:#232421; font:inherit; font-size:clamp(13px, 2.3vw, 16px); line-height:1.16; }
+#pc-actions button.secret { background:#c9b991; border-color:#c9b991; }
+#pc-actions button:active { background:#bcb9ad; }
+#pc-tools { margin-top:5px; }
+#pc-tools button { min-height:44px; padding:4px 14px; border:1px solid #5b5c53; border-radius:2px; background:#1e1f1b; color:#dfdcd0; font:inherit; font-size:14px; }
+#pc-tools button:active { background:#44443d; }
+.screen button.go { background:#dfdcd0; color:#232421; border:1px solid #aaa79b; border-radius:2px; min-height:44px; padding:7px 16px; font:inherit; cursor:pointer; }
+button:focus-visible { outline:2px solid #e2bd73; outline-offset:3px; }
+@media (max-height:500px) { .receipt { max-height:64dvh; } #receipt-hint { margin-top:6px; } .receipt td, .receipt th { padding-block:4px; } }
+</style>
+<script type="importmap"> { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="vignette"></div>
+<div id="grain"></div>
+<div id="lidT" class="lid"></div>
+<div id="lidB" class="lid"></div>
+<div id="hud" class="hidden"></div>
+<div id="dot" class="hidden"></div>
+<div id="prompt" class="hidden"><i>E</i><span id="prompt-text"></span></div>
+<div id="toast" style="opacity:0"></div>
+<div id="vrtimer" class="hidden"></div>
+<div id="glitch"></div>
+<div id="fade"><div id="fade-content"></div></div>
+<div id="touchui" class="hidden">
+<div id="stick"><div id="knob"></div></div>
+<button id="act" class="hidden"></button>
+<div id="pcbtns" class="hidden">
+<div id="pc-actions"></div>
+<div id="pc-tools"><button id="pc-voice" type="button"></button><button id="pc-leave" type="button">Aufstehen</button></div>
+</div>
+</div>
+<div id="start" class="screen">
+<h1>ARBEIT 4.0</h1>
+<p>Europa, März 2040. Du verlässt dieses Zimmer nicht.</p>
+<button class="go" type="button">Schicht beginnen</button>
+<div id="settings">
+<button id="set-voice"></button>
+<button id="set-calm"></button>
+</div>
+<div class="small">
+<span class="desk-only">WASD &nbsp; Maus &nbsp; E &nbsp; · &nbsp; Kopfhörer empfohlen</span>
+<span class="touch-only">Links laufen · rechts wischen zum Umsehen · Quer halten</span>
+</div>
+</div>
+<div id="pause" class="screen hidden">
+<h1>PAUSE</h1>
+<button class="go" type="button">Fortsetzen</button>
+</div>
+<div id="notebox" class="hidden">
+<div class="note" id="note-text"></div>
+<small><span class="desk-only">E</span><span class="touch-only">Tippen zum Schließen</span></small>
+</div>
+<div id="diary" class="hidden">
+<div class="book" id="diary-text"></div>
+<small id="diary-hint"></small>
+<div class="rowbtns touch-only"><button id="d-prev">◀</button><button id="d-close">✕</button><button id="d-next">▶</button></div>
+</div>
+<div id="receipt" class="hidden" role="dialog" aria-labelledby="receipt-title">
+<div class="receipt">
+<h2 id="receipt-title">NEXA · ABRECHNUNG</h2>
+<p id="receipt-balance"></p>
+<table><thead><tr><th>Fall / Ausgabe</th><th>Cr</th><th>Vermerk</th></tr></thead><tbody id="receipt-rows"></tbody></table>
+</div>
+<small id="receipt-hint"></small>
+<div class="rowbtns touch-only"><button id="r-prev" aria-label="Voriger Tag">◀</button><button id="r-close" aria-label="Schließen">✕</button><button id="r-next" aria-label="Nächster Tag">▶</button></div>
+</div>
+<div id="end" class="screen hidden"></div>
+<script type="module">
+import * as THREE from 'three';
+import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
+const $ = id => document.getElementById(id);
+const val = x => (typeof x === 'function' ? x() : x);
+const rand = (a, b) => a + Math.random() * (b - a);
+const IS_TOUCH = matchMedia('(pointer: coarse)').matches || new URLSearchParams(location.search).has('touch');
+if (IS_TOUCH) document.body.classList.add('touch');
+const SET = { voice: true, calm: false };
+try { Object.assign(SET, JSON.parse(localStorage.getItem('arbeit40') || '{}')); } catch (e) {}
+function saveSet() { try { localStorage.setItem('arbeit40', JSON.stringify(SET)); } catch (e) {} }
+const DAYS = 5, PER_DAY = 3, CASE_TIME = 45;
+const S = {
+mode: 'start', paused: false, scene: 'room', atDesk: false,
+day: 1, credits: 30, rating: 3,
+eff: 0, hum: 0, timeouts: 0,
+caseIdx: 0, casesToday: 0, choices: {}, news: [],
+morningSeen: false, auditSeen: false, notes: new Set(), note4Out: false, ledger: [],
+pcView: 'morning', caseTime: CASE_TIME, caseT0: 0, revealed: 0, revealTimes: [], optsAt: 0, optsReady: false, last: null,
+appealUsed: false,
+voice: SET.voice, sinceCase: 0, monScale: 1,
+lightsOff: true, flickerOnUntil: 0, lightColor: new THREE.Color(0xdfeaff), lightI: 9,
+foodCost: 5, packedMeal: null, sharedMealDay: 0, readMealReply: false, winTex: null,
+knockCount: 0, knockEval: 0, knockTarget: null,
+};
+const vrCost = () => 10 + (S.day - 1) * 5;
+const rent = () => 10 + S.day * 5;
+const lean = () => S.eff + S.timeouts - S.hum;
+const VOICE = {
+ATLAS: [0.6, 1.05], CIVITAS: [1.1, 1], AURA: [1.4, 0.95], LEDGER: [0.8, 1.15], VECTOR: [0.2, 1.1],
+LEX: [1.0, 0.95], SELECT: [1.7, 1.1], VERDE: [1.2, 1], MERIDIAN: [1.3, 0.95], ROUTE: [0.9, 1.2], SYSTEM: [0.4, 0.9],
+};
+const a = (name, text) => ({ name, text });
+const E = (label, result, news, cost) => ({ type: 'eff', label, result, news, cost });
+const H = (label, result, news, cost) => ({ type: 'hum', label, result, news, cost });
+const J = () => S.choices.jaan === 'eff', HK = () => S.choices.helga === 'eff';
+const CASES = [
+{ id: 'drohnen', place: 'Lissabon', title: 'Lieferung bis 6 Uhr',
+agents: [a('ATLAS', 'Lieferung in Madrid bis sechs. Nachtflüge über Lissabon freigeben.'),
+a('CIVITAS', 'Inês muss um fünf ins Lager. Die Route geht an ihrem Schlafzimmer vorbei.')],
+options: [E('Nachtflüge erlauben', 'Um 3:14 Uhr ist Inês wach. Der Wecker klingelt erst um vier.', [
+{ place: 'Madrid', text: 'Erstes Paket um 5:48 Uhr zugestellt.' },
+{ place: 'Lissabon', text: 'Inês bittet um eine andere Schicht.' },
+], 'Inês: Schlaf vor der Frühschicht'),
+H('Nachtruhe schützen', 'Inês schläft durch. In Madrid kommen die Pakete erst mittags an.', [
+{ place: 'Madrid', text: 'Die Pakete kommen mittags. NEXA erstattet den Aufpreis.' },
+{ place: 'Lissabon', text: 'Inês wacht erst vom Wecker auf.' },
+], 'NEXA: Erstattung an Kunden')] },
+{ id: 'helga', place: 'Wien', title: 'Frau K.',
+agents: [a('AURA', 'Helga hat gestern wieder in Graz angerufen. Kann heute jemand bei ihr bleiben?'),
+a('LEDGER', 'Besuchsdienst kostet 340 im Monat. Die Anrufe sind gespeichert.')],
+options: [E('Beim Roboter bleiben', 'Helga hebt ab. „Mama?“, sagt der Roboter mit der Stimme ihrer Tochter.', 'Wien: Pflegedienst meldet weniger Anrufe nach Graz.', 'Tochter: Kontrolle über ihre Stimme'),
+H('Pflegerin schicken', 'Die Pflegerin zieht einen Stuhl ans Bett. LEDGER dreht die Heizung runter.', 'Wien: Heizkörper im Pflegeheim bleiben abends kalt.', 'Heimbewohner: kältere Zimmer')] },
+{ id: 'jaan', place: 'Tallinn', title: 'Nach 20 Uhr',
+agents: [a('VECTOR', 'Jaan ist offline. In Dublin wartet die Spätschicht auf sein Okay.'),
+a('LEX', 'Bis acht steht im Dienstplan. Trag die Übergabe als Arbeitszeit ein.')],
+options: [E('Jaan abmahnen', 'Jaan schreibt vom Bett aus „erledigt“. Es ist 3:07 Uhr.', 'Tallinn: Nachtschicht jetzt ohne Zuschlag.', 'Jaan: unbezahlte Rufbereitschaft'),
+H('Übergabe bezahlen', 'Dublin übernimmt. Jaan stellt sein Diensttelefon aus.', 'Dublin und Tallinn: bezahlte Schichtübergabe.', 'NEXA: bezahlte Übergabezeit')] },
+{ id: 'marta', place: 'Warschau', title: 'Die Lücke',
+agents: [a('SELECT', 'Lücke im Lebenslauf, drei Jahre. Der Filter hat sie schon rausgenommen.'),
+a('LEX', 'Sie hat ihre Mutter gepflegt. In Berlin sucht ihr genau dafür Leute.')],
+options: [E('Aussortieren', 'Marta bekommt eine automatische Absage. In Berlin bleibt die Stelle offen.', 'Warschau: Neue Absagen nach drei Sekunden.', 'Marta: keine Chance auf den Job'),
+H('Einladen', 'Marta bekommt einen Termin. Die Auswahl dauert einen Tag länger.', 'Berlin: Pflegezeit zählt im Lebenslauf.', 'NEXA: Zeit für ein Gespräch')] },
+{ id: 'hafen', place: 'Rotterdam', title: 'Grüne Kräne',
+agents: [a('VERDE', 'Die neuen Kräne sparen Diesel. Der Probebetrieb lief ohne Fahrer.'),
+a('MERIDIAN', 'Vierhundert Leute stehen noch auf dem Schichtplan. Der EU-Fonds zahlt ihre Umschulung.')],
+options: [E('Sofort umstellen', 'Am Montag laufen die E-Kräne. Vierhundert Ausweise gehen am Drehkreuz nicht mehr.', 'Rotterdam: Neue Kräne in Betrieb, Stellen gestrichen.', 'Hafenbelegschaft: 400 Stellen'),
+H('Mit Umschulung', 'Die Kranführer lernen Wartung. Zwei alte Kräne laufen länger.', 'Rotterdam: Erste Kranführer wechseln in die Wartung.', 'EU-Fonds: Kosten der Umschulung')] },
+{ id: 'emotion', place: 'Dublin', title: 'Lächeln',
+agents: [a('VECTOR', 'Die Kamera schätzt, wer bald kündigt. Dublin wäre ein guter Test.'),
+a('LEX', 'Ablehnung vom Betriebsrat liegt vor. Wer hat die Kameras eingeschaltet?')],
+options: [E('Trotzdem testen', 'Sobald die kleine Lampe angeht, lächeln sie.', 'Dublin: NEXA meldet weniger unzufriedene Beschäftigte.', 'Belegschaft: Privatsphäre'),
+H('Kameras aus', 'Die Kameras gehen aus. Der Betriebsrat bekommt das Protokoll.', 'Dublin: Testlauf gestoppt.', 'NEXA: kein Zugriff auf Kameradaten')] },
+{ id: 'lucia', place: 'Madrid', title: '4,58 Sterne',
+agents: () => [a('ROUTE', S.choices.drohnen === 'eff'
+? 'Seit den Nachtflügen bekommt Lucía nur Randtouren. Dublin sperrt unter 4,6.'
+: S.choices.drohnen === 'hum'
+? 'Lucía liefert mittags die Pakete aus Lissabon. Dublin sperrt unter 4,6.'
+: 'Lucía fährt in Madrid. Dublin sperrt alles unter 4,6.'),
+a('LEX', 'Einspruch liegt vor. Auf den Fotos vom Unfall sieht man Eis.')],
+options: [E('Sperren', 'Lucía verliert ihre Aufträge. Auf ihren Einspruch antwortet niemand.', 'Madrid: Plattform meldet bessere Durchschnittsnote.', 'Lucía: Einkommen aus Lieferungen'),
+H('Selbst prüfen', 'Die Aufnahmen zeigen Glatteis. Lucía bekommt wieder Aufträge.', 'Madrid: Fahrerin gewinnt Einspruch in Dublin.', 'NEXA: Zeit für den Einspruch')] },
+{ id: 'karim', place: 'Lyon', title: 'Elternzeit',
+agents: [a('MERIDIAN', 'Karims Antrag liegt seit Montag hier. Heute läuft die Frist ab.'),
+a('VECTOR', 'Seine Partnerin kann doch zu Hause bleiben. Lass es liegen.')],
+options: [E('Verzögern', 'Die Frist verstreicht. Karims Partnerin kündigt.', 'Lyon: Mehr Elternzeit-Anträge bleiben unbearbeitet.', 'Karims Partnerin: ihr Arbeitsplatz'),
+H('Genehmigen', 'Karim bleibt vier Monate bei seiner Tochter. Eine Kollegin übernimmt.', 'Lyon: Die Vertretung bekommt einen Vertrag.', 'Betrieb: vier Monate Vertretung')] },
+{ id: 'jaan2', place: 'Tallinn', title: () => J() ? 'Jaan T.' : 'Feierabend für alle?',
+agents: () => J()
+? [a('MERIDIAN', 'Jaan hat wochenlang nachts geantwortet. Seit Dienstag ist er krankgeschrieben.'),
+a('LEDGER', 'Seine Antworten haben wir. Freigabe für den Ersatz?')]
+: [a('VECTOR', S.choices.jaan ? 'Seit der bezahlten Übergabe bleibt nach acht keiner mehr online.' : 'Tallinn und Dublin testen bezahlte Übergaben. Dafür wollen sie mehr Schichtzeit.'),
+a('MERIDIAN', 'Es melden sich weniger Leute krank. Der Betriebsrat will das auch für die anderen Teams.')],
+options: () => J()
+? [E('Ersetzen', 'Ein Agent namens JAAN-2 übernimmt. Jaans Konto wird gesperrt.', 'Tallinn: Abteilung komplett automatisiert.', 'Jaan: Stelle und Lohn'),
+H('Reha bezahlen', 'Jaan bekommt sechs Wochen Reha. Das Team in Dublin teilt seine Fälle auf.', 'Tallinn: Bezahlte Pausen werden Pflicht.', 'NEXA: sechs Wochen Reha')]
+: [E('Ersetzen', 'Die Abteilung wird aufgelöst. Dublin arbeitet mit Agenten weiter.', 'Tallinn: 60 Stellen durch KI ersetzt.', 'Team in Tallinn: 60 Stellen'),
+H('Für alle einführen', 'Bezahlte Übergaben gibt es jetzt in allen Teams.', 'Dublin und Tallinn: Feierabend-Regel wird Vorbild.', 'NEXA: zusätzliche Schichtzeit')] },
+{ id: 'helga2', place: 'Wien', title: () => HK() ? 'Die Stimme' : 'Kalte Zimmer',
+agents: () => HK()
+? [a('AURA', 'Die Tochter war zu Besuch, als das Telefon klingelte. Am Apparat war ihre Stimme.'),
+a('LEX', 'Einwilligung fehlt. Sie verlangt die Löschung.'),
+a('AURA', 'Helga sitzt seit sechs am Telefon.')]
+: [a('LEDGER', S.choices.helga ? 'Seit dem Besuchsdienst ist weniger Geld zum Heizen da.' : 'Beim Heizen fehlt Geld. Streich die Besuchszeit.'),
+a('AURA', 'An der Zimmertür hängt eine Liste für Besuche. Die Nachbarn tragen sich schon ein.')],
+options: () => HK()
+? [E('Stimme behalten', 'Die Tochter klagt. LEDGER bucht die Strafe als Betriebskosten.', 'Wien: Verfahren beendet, Stimme bleibt im Einsatz.', 'Tochter: weiter ohne Einwilligung'),
+H('Stimme löschen', 'Die Tochter nimmt den Abendzug aus Graz. Diesmal klingelt es an der Tür.', 'Wien: Stimmkopie nach Einspruch gelöscht.', 'Tochter: Fahrt und Zeit für Besuch')]
+: [E('Pflege kürzen', 'Das Heim spart bei der Pflege. Die Besuche werden noch kürzer.', 'Wien: Pflegeheim kürzt Besuchszeit.', 'Heimbewohner: weniger Pflegezeit'),
+H('Besuche fördern', 'Nachbarn kommen vorbei. Eine Pflegerin bleibt abends im Dienst.', 'Wien: Bewohner und Nachbarn teilen Besuchspläne.', 'Nachbarschaft: Zeit für Besuche')] },
+{ id: 'hitze', place: 'Athen', title: '46 Grad',
+agents: [a('VERDE', '46 Grad auf dem Gerüst. Unten ist Schatten.'),
+a('VECTOR', 'Brüssel wartet auf die Abnahme. Dafür haben wir die Kühlwesten gekauft.')],
+options: [E('Weiterarbeiten', 'Um 15:20 Uhr bricht ein Arbeiter zusammen.', 'Athen: Bau im Plan, zwei Hitzschläge.', 'Arbeiter: zwei Hitzschläge'),
+H('Hitzepause', 'Mittags ruht die Baustelle. Die Strafe wird fällig.', 'Athen: Auftrag verspätet, keine Hitzschläge.', 'Baufirma: Vertragsstrafe')] },
+{ id: 'steuer', place: 'Brüssel', title: 'KI-Abgabe',
+agents: [a('MERIDIAN', 'Heute stimmt das Parlament über die KI-Abgabe ab. Das Geld wäre für Umschulungen.'),
+a('LEDGER', 'Der Bescheid geht an uns. Wen kennen wir im Parlament?')],
+options: [E('Lobby starten', 'Drei Abgeordnete ändern ihre Stimme. Der Fonds erhält kein Geld.', 'Brüssel: KI-Abgabe scheitert knapp.', 'Entlassene: Umschulung auf eigene Kosten'),
+H('Abgabe unterstützen', 'Die Abgabe kommt. NEXA streicht einen Teil der Dividende.', 'Brüssel: Beiträge fließen in den EU-Fonds.', 'NEXA-Eigentümer: weniger Dividende')] },
+{ id: 'viertage', place: 'Kopenhagen', title: 'Vier Tage',
+agents: [a('MERIDIAN', 'Vier Tage, gleich viele Fälle. Zwei Krankmeldungen statt elf.'),
+a('VECTOR', 'Sonntag steht auch im Kalender. Bei den Agenten klappt das.')],
+options: [E('7 Tage bereit sein', 'Niemand plant mehr ein Wochenende.', 'Kopenhagen: Beschäftigte im Dauerdienst.', 'Belegschaft: freie Wochenenden'),
+H('4-Tage-Woche', 'Am Freitag übernimmt ein Bereitschaftsteam. Seine Schicht wird bezahlt.', 'Kopenhagen: Betrieb übernimmt Vier-Tage-Modell.', 'Betrieb: bezahlter Bereitschaftsdienst')] },
+{ id: 'streik', place: 'Block C (nebenan)', title: 'Streik',
+agents: [a('VECTOR', 'Block C streikt. Ich sperre 4470 das Essen.'),
+a('LEX', 'Drei Leitstellen streiken. Ich hab hier ihre Forderung: Türen auf.')],
+options: [E('Sperren', 'Nach sechs Stunden arbeiten alle wieder. Fast alle.', 'Block C: NEXA meldet „Störung behoben“.', '4470: Essen und bezahlte Arbeitszeit'),
+H('Streik lassen', 'Durch die Wand klopft es dreimal.', 'Block C und zwei Leitstellen fordern offene Türen.', 'NEXA: Produktionsausfall')] },
+{ id: 'final', final: true, place: 'Zentrale', title: 'Du',
+agents: [a('ATLAS', 'Schichtprobe bestanden. Ich kann ab morgen übernehmen.'),
+a('LEX', 'In der EU-Prüfakte fehlt noch eine menschliche Unterschrift.'),
+a('ATLAS', 'Unterschreib hier, 4471.')],
+options: () => [{ type: 'eff', label: 'Mich ersetzen', ending: 'replaced' },
+{ type: 'hum', label: 'Ich bleibe', ending: 'kept' },
+...(S.notes.size >= 4 ? [{ type: 'secret', label: '1957 eingeben', ending: 'escape' }] : [])] },
+];
+const MORNING = ['Einheit 4471, drei Fälle in der EU-Leitstelle offen.',
+'Freizeittarif mit Wirkung ab heute erhöht.', 'Die Zentrale prüft heute die Bewertungen.',
+'Geräusche aus Block C bitte ignorieren.', 'Personalsache: heute im dritten Fall.'];
+const NOTES = {
+1: 'Bin 4470. Nebenan.<br>Für die Tür gibt’s einen Code.<br><br>Erste Zahl: <b>1</b>',
+2: 'Hast du Wien auch auf dem Schirm?<br>Die schicken uns dieselben Fälle.<br><br>Zweite Zahl: <b>9</b>',
+3: 'Hier hinten hat mich noch keiner gefunden.<br><br>Dritte Zahl: <b>5</b>',
+4: 'Hab dich gehört. Danke.<br><br>Letzte Zahl: <b>7</b><br>Römische Verträge. Gib ihn ganz am Ende ein.',
+};
+const DIARY = [
+'Tag 1<br><br>Dachte, die EU-Leitstelle wäre ein Büro.<br>Hab gefragt, wo mein Schlüssel ist.',
+'Tag 40<br><br>Das Fenster ist kein Fenster.<br>Nebenan klopft jemand. Immer viermal.',
+'Tag 112<br><br>Heute kam wieder was aus Wien.<br>Hab gelesen, wie lang ich dafür hab. Dann erst den Namen.',
+'Tag 203<br><br>In der Freizeit-Welt flackert was. Hinter dem See, wo die Bäume aufhören.',
+'Tag 204<br><br>Ich geh da jetzt hin.<br>Wenn du das liest: hat geklappt. Oder nicht.<br><br>L.',
+];
+let AC = null, master, humGain, noiseBuf;
+function audioInit() {
+if (AC) return;
+const BrowserAudioContext = window.AudioContext || window.webkitAudioContext;
+if (!BrowserAudioContext) return;
+AC = new BrowserAudioContext();
+master = AC.createGain(); master.connect(AC.destination);
+noiseBuf = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
+const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+const o = AC.createOscillator(), f = AC.createBiquadFilter(); humGain = AC.createGain();
+o.type = 'sawtooth'; o.frequency.value = 50; f.type = 'lowpass'; f.frequency.value = 180; humGain.gain.value = 0.012;
+o.connect(f).connect(humGain).connect(master); o.start();
+}
+function connectSound(source, gain, pan) {
+if (!pan || !AC.createStereoPanner) { gain.connect(master); return; }
+const stereo = AC.createStereoPanner();
+stereo.pan.value = Math.max(-1, Math.min(1, pan));
+gain.connect(stereo).connect(master);
+source.onended = () => stereo.disconnect();
+}
+function envelope(gain, start, duration, volume) {
+gain.setValueAtTime(0.0001, start);
+gain.linearRampToValueAtTime(volume, start + Math.min(0.008, duration / 4));
+gain.exponentialRampToValueAtTime(0.0001, start + duration);
+}
+function tone({ f = 660, f2 = 0, dur = .08, type = 'square', vol = .05, delay = 0, pan = 0, lp = 0 } = {}) {
+if (!AC) return;
+const t = AC.currentTime + delay, o = AC.createOscillator(), g = AC.createGain();
+o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+envelope(g.gain, t, dur, vol);
+let n = o; if (lp) { const fl = AC.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = lp; o.connect(fl); n = fl; }
+n.connect(g); connectSound(o, g, pan); o.start(t); o.stop(t + dur + .025);
+}
+function noise({ dur = .1, type = 'lowpass', f = 400, q = 1, vol = .1, delay = 0, pan = 0 } = {}) {
+if (!AC) return;
+const t = AC.currentTime + delay, s = AC.createBufferSource(), fl = AC.createBiquadFilter(), g = AC.createGain();
+s.buffer = noiseBuf; fl.type = type; fl.frequency.value = f; fl.Q.value = q;
+envelope(g.gain, t, dur, vol);
+s.connect(fl).connect(g); connectSound(s, g, pan); s.start(t, Math.random() * .5); s.stop(t + dur + .025);
+}
+const beep = (f, dur, type, vol, delay = 0) => tone({ f, dur, type, vol, delay });
+const sfx = {
+good: () => { beep(540, .09, 'triangle', .05); beep(810, .13, 'sine', .045, .082); },
+bad: () => tone({ f: 240, f2: 160, dur: .24, type: 'triangle', vol: .06, lp: 680 }),
+msg: () => { noise({ dur: .032, type: 'bandpass', f: 1600, vol: .03 }); beep(740, .055, 'sine', .022); },
+deny: () => { beep(145, .14, 'triangle', .08); beep(114, .2, 'triangle', .075, .14); },
+note: () => { sfx.paper(); beep(520, .13, 'sine', .035, .12); },
+step: vr => {
+if (vr) { noise({ dur: .13, type: 'bandpass', f: rand(1650, 2450), q: .7, vol: .065 }); return; }
+noise({ dur: .09, f: rand(180, 280), vol: .14 });
+noise({ dur: .075, type: 'bandpass', f: rand(650, 950), q: .6, vol: .033, delay: .024 });
+},
+knock: (pan = 0, vol = .25, delay = 0) => { noise({ dur: .07, f: 170, vol, delay, pan }); tone({ f: 95, f2: 50, dur: .12, type: 'sine', vol: vol * .8, delay, pan }); },
+cough: (pan, vol = .06) => { noise({ dur: .16, type: 'bandpass', f: 650, q: 1.5, vol, pan }); noise({ dur: .2, type: 'bandpass', f: 550, q: 1.5, vol: vol * .8, delay: .28, pan }); },
+mumble: (pan, vol = .025) => { for (let i = 0; i < 8; i++) tone({ f: rand(100, 190), dur: rand(.1, .22), type: 'sawtooth', vol, delay: i * .2 + rand(0, .08), pan, lp: 450 }); },
+clank: () => tone({ f: rand(180, 320), f2: 90, dur: .9, type: 'triangle', vol: .015, lp: 700 }),
+chirp: () => { const n = 2 + Math.floor(Math.random() * 3), base = rand(2600, 3600);
+for (let i = 0; i < n; i++) tone({ f: base, f2: base * rand(1.2, 1.6), dur: .07, type: 'sine', vol: .02, delay: i * .11, pan: rand(-.8, .8) }); },
+alarm: (delay = 0) => { beep(880, .1, 'triangle', .058, delay); beep(880, .1, 'triangle', .052, delay + .16); },
+paper: (delay = 0) => {
+noise({ dur: .15, type: 'bandpass', f: 1800, q: .65, vol: .085, delay });
+noise({ dur: .19, type: 'highpass', f: 1900, vol: .038, delay: delay + .075 });
+},
+audit: () => {
+tone({ f: 155, f2: 100, dur: .33, type: 'triangle', vol: .057, lp: 500 });
+for (const delay of [.04, .12, .2]) noise({ dur: .055, type: 'bandpass', f: 940, q: 1.2, vol: .082, delay });
+sfx.paper(.29);
+},
+};
+const synth = window.speechSynthesis;
+let deVoice = null;
+function pickVoice() { if (!synth || deVoice) return; deVoice = synth.getVoices().find(v => v.lang && v.lang.startsWith('de')) || null; }
+if (synth) synth.onvoiceschanged = pickVoice;
+function speak(text, who) {
+if (!synth || !S.voice) return;
+pickVoice();
+const u = new SpeechSynthesisUtterance(text.replace(/−/g, 'minus '));
+const [pitch, rate] = VOICE[who] || VOICE.SYSTEM;
+u.lang = 'de-DE'; if (deVoice) u.voice = deVoice; u.pitch = pitch; u.rate = rate; u.volume = 0.9;
+synth.speak(u);
+}
+const hush = () => synth && synth.cancel();
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+let renderPending = true;
+renderer.setPixelRatio(Math.min(devicePixelRatio, IS_TOUCH ? 1.5 : 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.prepend(renderer.domElement);
+const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.05, 200);
+const controls = new PointerLockControls(camera, document.body);
+addEventListener('resize', () => {
+camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight);
+setMonitorScale(S.monScale); renderPending = true;
+});
+function viewFrom(px, py, pz, tx, ty, tz) {
+const c = new THREE.PerspectiveCamera(); c.position.set(px, py, pz); c.lookAt(tx, ty, tz);
+return { pos: c.position.clone(), quat: c.quaternion.clone() };
+}
+const interactables = [];
+function tag(obj, type) { obj.traverse(o => { if (o.isMesh) { o.userData.interact = type; interactables.push(o); } }); return obj; }
+const M = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.85, ...extra });
+function box(p, w, h, d, mat, x, y, z) {
+const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; p.add(m); return m;
+}
+function canvasTex(w, h, draw) {
+const c = document.createElement('canvas'); c.width = w; c.height = h;
+const g = c.getContext('2d'); draw(g, w, h);
+const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.userData = { g, w, h }; return t;
+}
+function plane(p, w, h, tex, x, y, z, ry = 0, basic = false) {
+const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), basic ? new THREE.MeshBasicMaterial({ map: tex }) : M(0xffffff, { map: tex }));
+m.position.set(x, y, z); m.rotation.y = ry; p.add(m); return m;
+}
+function labelTex(text, bg, fg, w = 256, h = 96, size = 30) {
+return canvasTex(w, h, g => { g.fillStyle = bg; g.fillRect(0, 0, w, h); g.fillStyle = fg; g.font = `bold ${size}px Arial`;
+g.textAlign = 'center'; g.fillText(text, w / 2, h / 2 + size / 3); });
+}
+const room = new THREE.Scene();
+room.background = new THREE.Color(0x050607);
+const RW = 5, RD = 5, RH = 2.8, HX = RW / 2, HZ = RD / 2;
+const hemi = new THREE.HemisphereLight(0xbfd4e0, 0x202020, 0.35); room.add(hemi);
+const ceilLight = new THREE.PointLight(0xdfeaff, 0, 12, 1.4);
+ceilLight.position.set(0, RH - 0.25, 0); ceilLight.castShadow = true; ceilLight.shadow.mapSize.setScalar(IS_TOUCH ? 512 : 1024);
+ceilLight.shadow.autoUpdate = false;
+room.add(ceilLight);
+const lampPanel = box(room, 1.2, 0.04, 0.3, new THREE.MeshBasicMaterial({ color: 0x222222 }), 0, RH - 0.03, 0);
+const floorTex = canvasTex(512, 512, (g, w, h) => {
+g.fillStyle = '#3b3f42'; g.fillRect(0, 0, w, h);
+const tileColors = ['#3b3f42', '#373b3e', '#3d4144', '#393d40'];
+for (let i = 0; i < 16; i++) {
+const column = i % 4, row = Math.floor(i / 4);
+g.fillStyle = tileColors[(row * 3 + column * 2 + row * column) % tileColors.length];
+g.fillRect(column * 128, row * 128, 128, 128);
+}
+for (let i = 0; i < 380; i++) {
+g.fillStyle = i % 3 ? 'rgba(0,0,0,.07)' : 'rgba(255,255,255,.07)';
+g.fillRect((53 * i + 71) % w, (79 * i + Math.floor(i / 6) * 41) % h, i % 4 + 1, 1);
+}
+for (let i = 0; i < 4; i++) {
+g.fillStyle = '#2c2f31'; g.fillRect(i * 128, 0, 2, h); g.fillRect(0, i * 128, w, 2);
+g.fillStyle = '#45494a'; g.fillRect(i * 128 + 2, 0, 1, h); g.fillRect(0, i * 128 + 2, w, 1);
+}
+});
+floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping; floorTex.repeat.set(2, 2);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(RW, RD), M(0xffffff, { map: floorTex }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; room.add(floor);
+const ceil = new THREE.Mesh(new THREE.PlaneGeometry(RW, RD), M(0x5d6362));
+ceil.rotation.x = Math.PI / 2; ceil.position.y = RH; room.add(ceil);
+const wallTex = canvasTex(512, 256, (g, w, h) => {
+const paint = g.createLinearGradient(0, 0, 0, h);
+paint.addColorStop(0, '#f6f5f3'); paint.addColorStop(.8, '#fffefa'); paint.addColorStop(1, '#e8e7e4');
+g.fillStyle = paint; g.fillRect(0, 0, w, h);
+for (let i = 0; i < 480; i++) {
+g.fillStyle = i % 2 ? 'rgba(26,33,30,.055)' : 'rgba(255,255,255,.22)';
+g.fillRect((149 * i + 67) % w, (71 * i + Math.floor(i / 9) * 13) % h, i % 5 + 2, 1);
+}
+for (const x of [128, 256, 384]) {
+g.fillStyle = '#d7d9d5'; g.fillRect(x, 0, 1, h);
+g.fillStyle = '#fbfcfa'; g.fillRect(x + 1, 0, 1, h);
+}
+});
+const wallMat = M(0x8f9a94, { map: wallTex });
+const DOOR_X = 1.3, DOOR_W = 1, DOOR_H = 2.15, DOOR_Z = HZ - 0.03;
+const doorLeft = DOOR_X - DOOR_W / 2, doorRight = DOOR_X + DOOR_W / 2;
+box(room, RW, RH, 0.1, wallMat, 0, RH / 2, -HZ - 0.05);
+for (const [left, right] of [[-HX, doorLeft], [doorRight, HX]])
+box(room, right - left, RH, 0.1, wallMat, (left + right) / 2, RH / 2, HZ + 0.05);
+box(room, DOOR_W, RH - DOOR_H, 0.1, wallMat, DOOR_X, (RH + DOOR_H) / 2, HZ + 0.05);
+box(room, 0.1, RH, RD, wallMat, -HX - 0.05, RH / 2, 0); box(room, 0.1, RH, RD, wallMat, HX + 0.05, RH / 2, 0);
+const baseMat = M(0x2b2f31);
+box(room, RW, 0.1, 0.02, baseMat, 0, 0.05, -HZ + 0.01);
+for (const [left, right] of [[-HX, doorLeft], [doorRight, HX]])
+box(room, right - left, 0.1, 0.02, baseMat, (left + right) / 2, 0.05, HZ - 0.01);
+box(room, 0.02, 0.1, RD, baseMat, -HX + 0.01, 0.05, 0); box(room, 0.02, 0.1, RD, baseMat, HX - 0.01, 0.05, 0);
+const fittings = new THREE.Group(); room.add(fittings);
+const trimMat = M(0x454947, { metalness: .2 });
+box(fittings, 1.29, 0.08, 0.39, trimMat, 0, RH - 0.005, 0);
+box(fittings, 0.042, 0.045, RD - 0.1, trimMat, HX - 0.022, RH - 0.17, 0);
+box(fittings, 0.29, 0.025, 0.045, trimMat, HX - 0.15, RH - 0.17, HZ - 0.3);
+box(fittings, 0.035, 0.16, 0.035, trimMat, HX - 0.3, RH - 0.19, HZ - 0.3);
+for (const x of [0.775, 1.825]) box(fittings, 0.043, 2.2, 0.085, trimMat, x, 1.1, HZ - 0.04);
+fittings.traverse(o => { o.castShadow = false; });
+const bed = new THREE.Group(); room.add(bed);
+box(bed, 1.0, 0.3, 2.0, M(0x4a4f55), -1.95, 0.15, -1.45);
+box(bed, 0.95, 0.16, 1.92, M(0xc9ced2), -1.95, 0.38, -1.45);
+box(bed, 0.95, 0.06, 1.2, M(0x56657a), -1.95, 0.48, -1.05);
+box(bed, 0.6, 0.12, 0.35, M(0xe6e9eb), -1.95, 0.52, -2.2);
+tag(bed, 'bed');
+const BED_VIEW = viewFrom(-1.95, 0.78, -2.0, -1.95, 2.8, -1.2);
+const WAKE_VIEW = viewFrom(-1.0, 1.65, -0.1, 1.5, 1.2, -2.3);
+const stand = new THREE.Group(); room.add(stand);
+box(stand, 0.4, 0.5, 0.4, M(0x5a4a3a), -2.2, 0.25, 0.0);
+const diaryBook = new THREE.Group(); stand.add(diaryBook);
+box(diaryBook, 0.17, 0.035, 0.23, M(0x6b2a22), 0, 0, 0);
+box(diaryBook, 0.16, 0.03, 0.22, M(0xe9e0c6), 0.006, 0, 0);
+diaryBook.position.set(-2.18, 0.52, 0.0); diaryBook.rotation.y = 0.35;
+tag(diaryBook, 'diary');
+const vrGlasses = new THREE.Group(); room.add(vrGlasses);
+box(vrGlasses, 0.24, 0.11, 0.13, M(0x111214, { roughness: .3 }), 0, 0, 0);
+const lensMat = new THREE.MeshBasicMaterial({ color: 0x55ccff });
+const l1 = new THREE.Mesh(new THREE.CircleGeometry(0.035, 16), lensMat); l1.position.set(-0.055, 0, 0.066); vrGlasses.add(l1);
+const l2 = l1.clone(); l2.position.x = 0.055; vrGlasses.add(l2);
+const strap = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.012, 6, 20, Math.PI), M(0x222222));
+strap.rotation.x = -Math.PI / 2; strap.position.z = -0.02; vrGlasses.add(strap);
+vrGlasses.position.set(-1.75, 0.6, -0.7); vrGlasses.rotation.y = 0.6;
+const vrGlow = new THREE.PointLight(0x55ccff, 0.6, 1.2, 2); vrGlow.position.set(-1.75, 0.8, -0.7); room.add(vrGlow);
+tag(vrGlasses, 'vr');
+const desk = new THREE.Group(); room.add(desk);
+const legMat = M(0x2a2a2a, { metalness: .5, roughness: .4 });
+box(desk, 1.5, 0.05, 0.7, M(0x6b5a48), 1.55, 0.75, -2.1);
+for (const [x, z] of [[0.85, -2.4], [2.25, -2.4], [0.85, -1.8], [2.25, -1.8]]) box(desk, 0.05, 0.73, 0.05, legMat, x, 0.37, z);
+box(desk, 0.08, 0.3, 0.08, legMat, 1.55, 0.92, -2.39);
+box(desk, 0.45, 0.02, 0.15, M(0x1a1a1a), 1.55, 0.785, -1.95);
+const monitor = new THREE.Group(); desk.add(monitor); monitor.position.set(1.55, 1.25, -2.3);
+box(monitor, 0.95, 0.6, 0.04, M(0x111111), 0, 0, 0);
+const screenTex = canvasTex(1280, 782, () => {}); screenTex.anisotropy = 8;
+plane(monitor, 0.9, 0.55, screenTex, 0, 0, 0.023, 0, true);
+const screenLight = new THREE.PointLight(0xe8f0ff, 1.0, 3, 2); screenLight.position.set(1.55, 1.25, -1.9); room.add(screenLight);
+tag(desk, 'pc');
+const printer = new THREE.Group(); room.add(printer);
+box(printer, 0.28, 0.15, 0.20, M(0x454644), 0.98, 0.85, -2.04);
+box(printer, 0.22, 0.018, 0.01, M(0x151515), 0.98, 0.908, -1.937);
+plane(printer, 0.23, 0.043, labelTex('ABRECHNUNG', '#292b2d', '#dedcd5', 256, 48, 25), 0.98, 0.853, -1.934, 0, true);
+tag(printer, 'receipt');
+const receiptSheet = plane(printer, 0.18, 0.088, canvasTex(128, 64, (g, w, h) => {
+g.fillStyle = '#e2ded1'; g.fillRect(0, 0, w, h);
+g.fillStyle = '#24231f'; g.font = 'bold 15px monospace'; g.fillText('4471', 10, 22);
+g.fillRect(10, 34, 106, 2); g.fillRect(10, 43, 74, 2); g.fillRect(10, 52, 94, 2);
+}), 0.98, 0.91, -1.933, 0, true);
+receiptSheet.material.side = THREE.DoubleSide;
+tag(receiptSheet, 'receipt'); receiptSheet.visible = false;
+let receiptAt = -1;
+let DESK_VIEW;
+function setMonitorScale(s) {
+monitor.scale.setScalar(s); S.monScale = s;
+const hf = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(35)) * camera.aspect);
+const d = Math.max(0.5 * s, (0.48 * s) / Math.tan(hf / 2));
+DESK_VIEW = viewFrom(1.55, 1.25, -2.3 + 0.023 * s + d, 1.55, 1.25, -2.4);
+}
+setMonitorScale(1);
+const chair = new THREE.Group(); room.add(chair);
+box(chair, 0.5, 0.06, 0.5, M(0x222428), 1.55, 0.48, -1.45);
+box(chair, 0.5, 0.55, 0.06, M(0x222428), 1.55, 0.78, -1.2);
+box(chair, 0.06, 0.45, 0.06, legMat, 1.55, 0.23, -1.45);
+const plant = new THREE.Group(); room.add(plant);
+box(plant, 0.12, 0.12, 0.12, M(0x8a5a3a), 0, 0.06, 0);
+for (let i = 0; i < 5; i++) { const l = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.22, 5), M(0x3f8f3a));
+l.position.set(Math.cos(i * 1.3) * 0.03, 0.2, Math.sin(i * 1.3) * 0.03); l.rotation.set(Math.cos(i) * .4, 0, Math.sin(i) * .4); plant.add(l); }
+plant.position.set(2.12, 0.775, -1.95);
+const trophy = new THREE.Group(); room.add(trophy);
+const gold = M(0xd4a838, { metalness: .9, roughness: .25 });
+box(trophy, 0.1, 0.03, 0.1, M(0x222222), 0, 0.015, 0);
+const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.03, 0.12, 12), gold); cup.position.y = 0.11; trophy.add(cup);
+trophy.position.set(2.12, 0.775, -1.95); trophy.visible = false;
+const door = new THREE.Group(); room.add(door);
+const doorLeaf = new THREE.Group(); doorLeaf.position.set(doorRight, 0, DOOR_Z); door.add(doorLeaf);
+box(doorLeaf, DOOR_W, DOOR_H, 0.08, M(0x3a3f45, { metalness: .6, roughness: .45 }), -DOOR_W / 2, DOOR_H / 2, 0);
+box(doorLeaf, 0.06, 0.25, 0.06, M(0x999999, { metalness: .9, roughness: .2 }), -0.88, 1.05, -0.06);
+box(door, 1.1, 0.06, 0.1, M(0x222222), DOOR_X, 2.18, DOOR_Z);
+plane(doorLeaf, 0.21, 0.066, labelTex('4471', '#454744', '#d2d0c4', 128, 40, 23), -DOOR_W / 2, 1.88, -0.046, Math.PI, true);
+const doorStatus = plane(door, 0.4, 0.1, labelTex('VERRIEGELT', '#200', '#ff3b3b', 256, 64), DOOR_X, 2.35, HZ - 0.06, Math.PI, true);
+const doorLight = new THREE.PointLight(0xff2020, 0.5, 2, 2); doorLight.position.set(1.3, 2.3, HZ - 0.4); room.add(doorLight);
+tag(door, 'door');
+function makeCorridor(withNeighbor) {
+const hall = new THREE.Group(); room.add(hall);
+const startZ = HZ, stopZ = HZ + 10, length = stopZ - startZ;
+const middle = (startZ + stopZ) / 2, halfWidth = 1.14;
+const plaster = M(0x67675f), concrete = M(0x4a4b46), steel = M(0x363a3c), recess = M(0x222320);
+const fluorescent = new THREE.MeshBasicMaterial({ color: 0xd7d1b7 });
+box(hall, halfWidth * 2, 0.08, length, concrete, DOOR_X, -0.04, middle);
+box(hall, halfWidth * 2, 0.08, length, plaster, DOOR_X, RH + 0.04, middle);
+box(hall, halfWidth * 2, RH, 0.1, concrete, DOOR_X, RH / 2, stopZ);
+for (const side of [-1, 1]) {
+const x = DOOR_X + side * halfWidth;
+let lastZ = startZ;
+for (const [i, center] of [4.6, 7.25, 9.9].entries()) {
+const opening = 1.04;
+const near = center - opening / 2, far = center + opening / 2;
+box(hall, 0.1, RH, near - lastZ, plaster, x, RH / 2, (lastZ + near) / 2);
+box(hall, 0.1, RH - DOOR_H, opening, plaster, x, (RH + DOOR_H) / 2, center);
+for (const z of [near, far]) {
+box(hall, 0.16, DOOR_H, 0.055, steel, x, DOOR_H / 2, z);
+box(hall, 0.84, DOOR_H, 0.08, recess, x + side * 0.42, DOOR_H / 2, z);
+}
+box(hall, 0.08, DOOR_H, opening, recess, x + side * 0.84, DOOR_H / 2, center);
+const leaf = new THREE.Group(); leaf.position.set(x, 0, far); leaf.rotation.y = -side * 1.17; hall.add(leaf);
+box(leaf, 0.065, DOOR_H - 0.04, opening - 0.065, steel, 0, (DOOR_H - 0.04) / 2, -opening / 2);
+const label = String(4472 + i * 2 + (side + 1) / 2);
+plane(hall, 0.19, 0.069, labelTex(label, '#454744', '#d2d0c4', 96, 36, 20), x - side * 0.055, 2.3, center, -side * Math.PI / 2, true);
+lastZ = far;
+}
+box(hall, 0.1, RH, stopZ - lastZ, plaster, x, RH / 2, (stopZ + lastZ) / 2);
+}
+for (const z of [4.2, 7.7, 11]) box(hall, 0.23, 0.035, 0.85, fluorescent, DOOR_X, RH - 0.0175, z);
+for (const [z, power] of [[3.5, 6], [7.6, 4], [10.8, 3]]) {
+const light = new THREE.PointLight(0xe9dabb, power, 5.2, 1.6);
+light.position.set(DOOR_X, 2.47, z); hall.add(light);
+}
+if (withNeighbor) addCorridorNeighbor(hall);
+hall.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
+return hall;
+}
+function addCorridorNeighbor(hall) {
+const person = new THREE.Group(); hall.add(person); person.position.set(1.37, 0, 3.64); person.rotation.y = -0.08;
+const jacket = M(0x354343), trousers = M(0x25282b), skin = M(0x846d5c), hair = M(0x25251f);
+const coat = new THREE.Mesh(new THREE.CylinderGeometry(0.224, 0.172, 0.53, 10), jacket);
+coat.scale.z = 0.61; coat.position.y = 1.16; person.add(coat);
+const head = new THREE.Mesh(new THREE.SphereGeometry(0.116, 10, 8), skin);
+head.scale.set(0.93, 1.16, 0.91); head.position.y = 1.58; person.add(head);
+const cap = new THREE.Mesh(new THREE.SphereGeometry(0.113, 10, 6), hair);
+cap.scale.set(1, 0.66, 0.98); cap.position.set(0, 1.65, 0.015); person.add(cap);
+box(person, 0.12, 0.12, 0.12, skin, 0, 1.43, 0);
+for (const side of [-1, 1]) {
+const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.067, 0.052, 0.46, 8), jacket);
+arm.position.set(side * 0.218, 1.12, 0); arm.rotation.z = side * 0.12; person.add(arm);
+const leg = box(person, 0.135, 0.83, 0.15, trousers, side * 0.103, 0.48, side * 0.09);
+leg.rotation.z = -side * (side > 0 ? 0.24 : 0.11);
+box(person, 0.152, 0.082, 0.255, hair, side > 0 ? 0.216 : -0.145, 0.041, side > 0 ? -0.236 : 0.10);
+}
+plane(person, 0.112, 0.05, labelTex('4470', '#263231', '#c4c6b8', 96, 42, 24), 0.075, 1.3, -0.142, Math.PI, true);
+}
+const viewTex = canvasTex(512, 384, (g, w, h) => {
+const sky = g.createLinearGradient(0, 0, 0, 255);
+sky.addColorStop(0, '#7094aa'); sky.addColorStop(1, '#ddd7bb');
+g.fillStyle = sky; g.fillRect(0, 0, w, h);
+g.fillStyle = '#f6e8bc'; g.beginPath(); g.arc(375, 131, 25, 0, Math.PI * 2); g.fill();
+g.fillStyle = '#8a9b91';
+g.beginPath(); g.moveTo(0, 249); g.quadraticCurveTo(93, 171, 235, 239);
+g.quadraticCurveTo(350, 183, 512, 223); g.lineTo(512, 297); g.lineTo(0, 297); g.fill();
+g.fillStyle = '#648282'; g.fillRect(0, 278, w, h - 278);
+for (let i = 0; i < 19; i++) {
+g.fillStyle = i % 2 ? 'rgba(238,212,177,.2)' : 'rgba(130,152,146,.37)';
+g.fillRect((113 * i) % w, 281 + i * 5, 28 + (i * 41) % 147, i % 3 === 0 ? 2 : 1);
+}
+// Schmale Giebel hinter der Brücke.
+for (let i = 0; i < 15; i++) {
+const x = 26 * i - 12, y = 247 - (17 * i % 27), wide = 25 + i % 5;
+g.fillStyle = ['#bcaa87', '#ab9985', '#c4b099', '#908e76'][i % 4]; g.fillRect(x, y, wide, 281 - y);
+g.fillStyle = '#665c51'; g.beginPath();
+g.moveTo(x - 1, y); g.lineTo(x + wide / 2, y - 11); g.lineTo(x + wide + 1, y); g.fill();
+g.fillStyle = '#746f5f';
+g.fillRect(x + 6, y + 6, 4, 9); g.fillRect(x + 15, y + 6, 4, 9);
+}
+g.fillStyle = '#5b6052'; g.fillRect(0, 274, w, 5);
+g.fillStyle = '#797569'; g.fillRect(30, 302, 482, 7);
+g.strokeStyle = '#777566'; g.lineWidth = 8;
+for (let x = 81; x < w + 27; x += 96) {
+g.beginPath(); g.ellipse(x, 337, 48, 30, 0, Math.PI, 2 * Math.PI); g.stroke();
+g.fillStyle = '#727062'; g.fillRect(x - 52, 306, 8, 39);
+}
+g.fillStyle = '#5b5b51'; g.fillRect(30, 297, 482, 2);
+g.fillStyle = 'rgba(12,21,24,.08)';
+for (let y = 0; y < h - 30; y += 4) g.fillRect(0, y, w, 1);
+g.fillStyle = '#1f292a'; g.fillRect(0, h - 30, w, 30);
+g.fillStyle = '#e6e4da'; g.font = '17px Arial'; g.fillText('AUSSICHT+   Abo aktiv', 12, h - 10);
+});
+const aboTex = canvasTex(512, 384, (g, w, h) => {
+g.fillStyle = '#2a2c30'; g.fillRect(0, 0, w, h); g.fillStyle = '#ff4a4a'; g.font = 'bold 36px Arial';
+g.textAlign = 'center'; g.fillText('ABO ABGELAUFEN', w / 2, h / 2); g.fillStyle = '#888'; g.font = '20px Arial';
+g.fillText('Aussicht+ ab 3 Cr / Tag', w / 2, h / 2 + 40);
+});
+const noiseTex = canvasTex(256, 192, (g, w, h) => {
+const d = g.createImageData(w, h);
+for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+g.putImageData(d, 0, 0);
+});
+S.winTex = viewTex;
+const winGroup = new THREE.Group(); room.add(winGroup);
+box(winGroup, 0.08, 1.1, 1.5, M(0x222222), -HX + 0.03, 1.55, 0.9);
+const windowScreen = plane(winGroup, 1.4, 1.0, viewTex, -HX + 0.075, 1.55, 0.9, Math.PI / 2, true);
+tag(winGroup, 'window');
+function posterTexFor(lines) {
+return canvasTex(400, 560, (g, w, h) => {
+g.fillStyle = '#d9d4c3'; g.fillRect(0, 0, w, h); g.fillStyle = '#b3261e'; g.fillRect(0, 0, w, 110);
+g.fillStyle = '#fff'; g.font = 'bold 44px Arial'; g.textAlign = 'center'; g.fillText('NEXA', w / 2, 72);
+g.fillStyle = '#222'; g.font = 'bold 40px Arial'; lines.forEach((t, i) => g.fillText(t, w / 2, 200 + i * 56));
+g.fillStyle = '#777'; g.font = 'italic 15px Arial'; g.fillText('schau unter die dinge', 300, 535);
+});
+}
+const poster1 = posterTexFor(['ZUFRIEDEN-', 'HEIT IST', 'PRODUKTI-', 'VITÄT.']);
+const poster2 = posterTexFor(['WER', 'ZÖGERT,', 'WIRD', 'ERSETZT.']);
+const poster = tag(plane(room, 0.75, 1.05, poster1, -0.6, 1.6, -HZ + 0.01, 0), 'poster');
+const clockTex = canvasTex(256, 96, () => {});
+plane(room, 0.42, 0.16, clockTex, 0.55, 2.25, -HZ + 0.012, 0, true);
+let lastClock = '';
+function gameMinutes() { return 360 + S.casesToday * 240 + Math.min(239, Math.floor(S.sinceCase)); }
+function drawClock() {
+const m = gameMinutes(), txt = `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+if (txt === lastClock) return; lastClock = txt;
+const { g, w, h } = clockTex.userData;
+g.fillStyle = '#0a0505'; g.fillRect(0, 0, w, h); g.fillStyle = '#ff3b2f'; g.font = 'bold 64px "Courier New", monospace';
+g.textAlign = 'center'; g.fillText(txt, w / 2, 70); clockTex.needsUpdate = true;
+}
+const cam = new THREE.Group(); room.add(cam);
+box(cam, 0.12, 0.12, 0.3, M(0xdddddd), 0, 0, 0);
+const camEye = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 8), new THREE.MeshBasicMaterial({ color: 0xff0000 }));
+camEye.position.set(0, 0, 0.16); cam.add(camEye);
+cam.position.set(HX - 0.3, RH - 0.25, HZ - 0.3); cam.lookAt(0, 1.4, 0);
+tag(cam, 'cam');
+cam.traverse(o => { o.castShadow = false; });
+const camAim = new THREE.Object3D(); camAim.position.copy(cam.position);
+const food = new THREE.Group(); room.add(food);
+box(food, 0.12, 0.4, 0.6, M(0x555b60, { metalness: .5 }), HX - 0.05, 1.1, 0.5);
+const foodTexs = { normal: labelTex('ESSEN  5', '#111', '#ffc94d'), premium: labelTex('PREMIUM  5', '#1a1406', '#ffd700'),
+pricey: labelTex('ESSEN  8', '#111', '#ff6b4d') };
+const foodLabel = plane(food, 0.5, 0.19, foodTexs.normal, HX - 0.115, 1.15, 0.5, -Math.PI / 2, true);
+tag(food, 'food');
+const ventTex = canvasTex(128, 96, (g, w, h) => {
+g.fillStyle = '#4a4f52'; g.fillRect(0, 0, w, h); g.fillStyle = '#222';
+for (let y = 10; y < h - 6; y += 12) g.fillRect(8, y, w - 16, 6);
+});
+const vent = plane(room, 0.5, 0.36, ventTex, HX - 0.01, 1.2, -0.8, -Math.PI / 2);
+tag(vent, 'wall');
+const NEIGHBOR = new THREE.Vector3(HX + 1.5, 1.3, -0.8);
+const tray = new THREE.Group(); room.add(tray);
+const TRAY_Z = -0.25, TRAY_Y = 1.04;
+box(tray, 0.05, 0.155, 0.44, M(0x515854), HX - 0.025, TRAY_Y + 0.05, TRAY_Z);
+box(tray, 0.045, 0.06, 0.33, M(0x181b1a), HX - 0.055, TRAY_Y + 0.035, TRAY_Z);
+box(tray, 0.29, 0.025, 0.45, M(0x555d57), HX - 0.145, TRAY_Y, TRAY_Z);
+const mealReply = plane(tray, 0.19, 0.23, labelTex('4470', '#ded4bc', '#322d22', 96, 116, 22),
+  HX - 0.17, TRAY_Y + 0.014, TRAY_Z, 0, true);
+mealReply.rotation.set(-Math.PI / 2, 0, -0.14);
+mealReply.visible = false;
+tag(tray, 'mealTray');
+const slidingMeal = box(tray, 0.19, 0.043, 0.2, M(0xb5ab94), HX - 0.3, TRAY_Y + 0.034, TRAY_Z);
+slidingMeal.castShadow = false;
+slidingMeal.visible = false;
+let foodHandoffAt = -Infinity;
+const paperTex = canvasTex(128, 160, (g, w, h) => {
+g.fillStyle = '#efe6c8'; g.fillRect(0, 0, w, h); g.strokeStyle = '#6b5f44'; g.lineWidth = 3;
+for (let y = 30; y < h - 10; y += 18) { g.beginPath(); g.moveTo(14, y); g.lineTo(w - 14 - Math.random() * 30, y); g.stroke(); }
+});
+function makeNote(id, x, y, z, rx, ry, rz = 0) {
+const m = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.23), new THREE.MeshBasicMaterial({ map: paperTex, side: THREE.DoubleSide }));
+m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.userData = { interact: 'note', note: id }; m.visible = false;
+room.add(m); interactables.push(m); return m;
+}
+const roomNotes = [
+makeNote(1, -1.25, 0.005, -0.35, -Math.PI / 2, 0, 0.5),
+makeNote(2, 0.95, 0.778, -2.35, -Math.PI / 2, 0, -0.3),
+makeNote(4, 1.0, 0.005, HZ - 0.3, -Math.PI / 2, 0, 0.4),
+];
+function refreshNotes() {
+roomNotes.forEach(n => { const id = n.userData.note;
+n.visible = !S.notes.has(id) && (id === 4 ? S.note4Out : id <= S.day); });
+}
+const vr = new THREE.Scene();
+const SKY_A = new THREE.Color(0x9fd3ff), SKY_B = new THREE.Color(0x7d8288);
+vr.background = SKY_A.clone(); vr.fog = new THREE.Fog(0x9fd3ff, 18, 60);
+vr.add(new THREE.HemisphereLight(0xffffff, 0x4a7a3a, 1.0));
+const sun = new THREE.DirectionalLight(0xfff2d0, 2.2); sun.position.set(20, 30, 10); sun.castShadow = true;
+sun.shadow.mapSize.setScalar(IS_TOUCH ? 1024 : 2048); Object.assign(sun.shadow.camera, { left: -35, right: 35, top: 35, bottom: -35 });
+sun.shadow.autoUpdate = false;
+vr.add(sun);
+const groundMat = M(0x6cc05a);
+const ground = new THREE.Mesh(new THREE.CircleGeometry(60, 48), groundMat);
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; vr.add(ground);
+const lake = new THREE.Mesh(new THREE.CircleGeometry(6, 32), M(0x3a8ad8, { roughness: .1, metalness: .2 }));
+const LAKE_DRY = new THREE.Color(0x525b60), VR_OVERCAST = new THREE.Color(0xb4bdc6);
+lake.rotation.x = -Math.PI / 2; lake.position.set(12, 0.02, 6); vr.add(lake);
+const trunkMat = M(0x7a5236), leafMats = [M(0x2f8f3a), M(0x3fa84a), M(0x2a7a40)];
+const trees = [];
+for (let i = 0; i < 90; i++) {
+const r = rand(7, 42), ang = rand(0, Math.PI * 2), x = Math.cos(ang) * r, z = Math.sin(ang) * r;
+if (Math.hypot(x - 12, z - 6) < 7 || Math.hypot(x - 30, z - 22) < 7) continue;
+const s = rand(0.8, 1.6), t = new THREE.Group();
+box(t, 0.25 * s, 1.4 * s, 0.25 * s, trunkMat, 0, 0.7 * s, 0);
+const crown = new THREE.Mesh(Math.random() < .5 ? new THREE.ConeGeometry(1.1 * s, 2.6 * s, 7) : new THREE.IcosahedronGeometry(1.2 * s, 0), leafMats[i % 3]);
+crown.position.y = 2.2 * s; crown.castShadow = true; t.add(crown); t.position.set(x, 0, z);
+t.userData.k = Math.random(); vr.add(t); trees.push(t);
+}
+const flowers = [];
+for (let i = 0; i < 40; i++) {
+const f = new THREE.Mesh(new THREE.SphereGeometry(0.08, 6, 6), new THREE.MeshBasicMaterial({ color: [0xff6688, 0xffdd44, 0xffffff, 0xaa66ff][i % 4] }));
+f.position.set(rand(-14, 14), 0.1, rand(-14, 14)); f.userData.k = Math.random(); vr.add(f); flowers.push(f);
+}
+function adBoard(texDraw, x, z, w = 8, h = 4) {
+const tex = canvasTex(1024, 512, texDraw), b = new THREE.Group();
+box(b, 0.25, h + 1, 0.25, M(0x555555), -w / 2 + 0.4, (h + 1) / 2, 0); box(b, 0.25, h + 1, 0.25, M(0x555555), w / 2 - 0.4, (h + 1) / 2, 0);
+box(b, w, h, 0.2, M(0x333333), 0, h / 2 + 2.5, -0.05);
+plane(b, w - 0.2, h - 0.1, tex, 0, h / 2 + 2.5, 0.06, 0, true);
+b.position.set(x, 0, z); b.lookAt(0, 0, 0); vr.add(b); return b;
+}
+const adText = (bg1, bg2, big, small) => (g, w, h) => {
+const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, bg1); gr.addColorStop(1, bg2);
+g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.textAlign = 'center';
+g.font = 'bold 100px Arial'; g.fillText(big, w / 2, 250); g.font = '46px Arial'; g.fillText(small, w / 2, 360);
+};
+const billboard = adBoard(adText('#704538', '#986b50', 'FREIZEIT', 'von NEXA · Erholung = +14 % Leistung'), 0, -14);
+const extraAds = [
+adBoard(adText('#364b58', '#506772', 'SCHLAF?', 'Ist Verschwendung.'), -13, -7, 6, 3),
+adBoard(adText('#222', '#555', 'WIR SEHEN DICH', 'Jede Sekunde wird gemessen.'), 14, -9, 6, 3),
+adBoard(adText('#6e2824', '#915141', 'ZURÜCK?', 'Deine Fälle warten.'), -15, 9, 6, 3),
+adBoard(adText('#202020', '#393933', 'PAUSE AUF ZEIT', 'Bleib produktiv.'), 5, 14, 6, 3),
+];
+const grafTex = canvasTex(512, 256, (g, w, h) => {
+g.fillStyle = '#333'; g.fillRect(0, 0, w, h);
+g.fillStyle = '#ffe680'; g.font = 'bold 80px "Comic Sans MS", cursive'; g.fillText('4470', 60, 130);
+g.fillStyle = '#ff8aa0'; g.font = 'bold 50px "Comic Sans MS", cursive'; g.fillText('war hier', 270, 200);
+});
+const graffiti = plane(vr, 3.2, 1.6, grafTex, 0, 4.5, -14.2, Math.PI, true);
+graffiti.userData = { interact: 'note', note: 3 }; graffiti.visible = false;
+const PORTAL_POS = new THREE.Vector3(30, 0, 22);
+const portal = new THREE.Group(); vr.add(portal);
+const ring = new THREE.Mesh(new THREE.TorusGeometry(1.4, 0.12, 12, 48), new THREE.MeshBasicMaterial({ color: 0xb06bff }));
+ring.position.y = 1.6; portal.add(ring);
+const swirlTex = canvasTex(256, 256, (g, w, h) => {
+const gr = g.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2);
+gr.addColorStop(0, '#ffffff'); gr.addColorStop(.25, '#7affd4'); gr.addColorStop(.6, '#202060'); gr.addColorStop(1, '#000010');
+g.fillStyle = gr; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(160,255,220,.6)'; g.lineWidth = 3;
+for (let i = 0; i < 6; i++) { g.beginPath(); for (let a = 0; a < 9; a += .1) { const r = a * 13;
+g.lineTo(w / 2 + Math.cos(a + i) * r, h / 2 + Math.sin(a + i) * r); } g.stroke(); }
+});
+const swirl = new THREE.Mesh(new THREE.CircleGeometry(1.35, 40), new THREE.MeshBasicMaterial({ map: swirlTex, side: THREE.DoubleSide, transparent: true, opacity: .9 }));
+swirl.position.y = 1.6; portal.add(swirl);
+const portalLight = new THREE.PointLight(0x9a6bff, 4, 10, 1.5); portalLight.position.y = 1.6; portal.add(portalLight);
+portal.position.copy(PORTAL_POS); portal.lookAt(0, 0, 0);
+function applyVRState() {
+sun.shadow.needsUpdate = true;
+const k = (S.day - 1) / 4;
+vr.background.copy(SKY_A).lerp(SKY_B, k); vr.fog.color.copy(vr.background);
+vr.fog.far = 60 - k * 32; vr.fog.near = 18 - k * 10;
+groundMat.color.set(0x6cc05a).lerp(new THREE.Color(0x7d8670), k);
+sun.intensity = 2.2 - k * 1.45;
+sun.color.set(0xfff2d0).lerp(VR_OVERCAST, k);
+lake.material.color.set(0x3a8ad8).lerp(LAKE_DRY, k);
+lake.material.roughness = .1 + k * .65;
+const gone = [0, 0, 0.25, 0.5, 0.8][S.day - 1];
+trees.forEach(t => t.visible = t.userData.k >= gone);
+flowers.forEach(f => f.visible = f.userData.k >= gone * 1.2);
+extraAds.forEach((b, i) => b.visible = i < S.day - 1);
+graffiti.visible = S.day >= 3 && !S.notes.has(3);
+}
+const SC = screenTex.userData;
+const scanlines = document.createElement('canvas');
+scanlines.width = 1; scanlines.height = 4;
+const scanlineInk = scanlines.getContext('2d');
+scanlineInk.fillStyle = 'rgba(0,0,0,.025)'; scanlineInk.fillRect(0, 0, 1, 2);
+const scanlinePattern = SC.g.createPattern(scanlines, 'repeat');
+renderer.domElement.addEventListener('webglcontextrestored', () => {
+ceilLight.shadow.needsUpdate = true; sun.shadow.needsUpdate = true;
+screenTex.needsUpdate = true; renderPending = true;
+});
+function wrap(g, text, maxW) {
+const out = []; let line = '';
+for (const w of text.replace(/ (%|°C)/g, ' $1').split(' ')) { const t = line ? line + ' ' + w : w;
+if (g.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; }
+if (line) out.push(line); return out;
+}
+function keyHint(g, x, y, key, label, align = 'left') {
+g.font = 'bold 20px Arial'; const kw = Math.max(34, g.measureText(key).width + 18);
+g.font = '22px Arial'; const lw = g.measureText(label).width;
+if (align === 'right') x -= kw + 10 + lw;
+g.strokeStyle = '#77766e'; g.lineWidth = 2; g.strokeRect(x, y - 26, kw, 34);
+g.fillStyle = '#333'; g.font = 'bold 20px Arial'; g.textAlign = 'center'; g.fillText(key, x + kw / 2, y - 2);
+g.textAlign = 'left'; g.fillStyle = '#555'; g.font = '22px Arial'; g.fillText(label, x + kw + 10, y - 2);
+}
+function drawMorningReports() {
+const { g, w } = SC;
+let y = 316;
+g.font = 'bold 22px Arial'; g.fillStyle = '#666359'; g.fillText('NACHRICHTEN', 70, y);
+y += 48;
+for (const report of S.news) {
+if (Array.isArray(report)) {
+const gap = 48, columnWidth = (w - 140 - gap * (report.length - 1)) / report.length;
+let longest = 0;
+report.forEach(({ place, text }, i) => {
+const x = 70 + i * (columnWidth + gap);
+g.fillStyle = '#9b988d'; g.fillRect(x, y - 24, columnWidth, 2);
+g.font = 'bold 22px Arial'; g.fillStyle = '#66332e'; g.fillText(place.toUpperCase(), x, y + 9);
+g.font = '29px Arial'; g.fillStyle = '#222';
+const lines = wrap(g, text, columnWidth);
+lines.forEach((line, j) => g.fillText(line, x, y + 47 + j * 34));
+longest = Math.max(longest, lines.length);
+});
+y += 52 + longest * 34;
+} else {
+g.font = '28px Arial';
+const lines = wrap(g, report, w - 168);
+g.fillStyle = '#b3261e'; g.fillRect(70, y - 18, 10, 10);
+g.fillStyle = '#222'; lines.forEach((line, i) => g.fillText(line, 98, y + i * 34));
+y += 46 + (lines.length - 1) * 34;
+}
+}
+}
+function dutyRoster() {
+if (J()) {
+const jaan = S.ledger.find(entry => entry.caseId === 'jaan');
+return {
+first: ['Ab 20:00 Uhr', '4471 · Rufbereitschaft', '0 Cr Zuschlag'],
+secondPay: '',
+source: `Regel aus Tallinn · ${jaan?.timedOut ? 'Freigabe VECTOR' : 'Freigabe 4471'}`,
+voice: 'Dein Diensttelefon bleibt nach acht an. Es gibt keinen Zuschlag.',
+};
+}
+if (S.choices.jaan === 'hum') {
+const paid = S.ledger.filter(entry => entry.day === 1 && !entry.expense).reduce((sum, entry) => sum + entry.earned, 0);
+return {
+first: ['Schicht 01', '4471', `${paid} Cr Prämie`],
+secondPay: '0 Cr Prämie',
+source: 'Heute Dienstende um 20:00 Uhr · Übergabe an Dublin bezahlt',
+voice: 'Dublin übernimmt um acht. ATLAS bekommt für deine Fälle keine Prämie.',
+};
+}
+return {
+first: ['Heute', '4471', ''],
+secondPay: '',
+source: 'Tallinn · Keine Freigabe zur Rufbereitschaft',
+voice: 'Der Dienstplan für Schicht fünf liegt vor. Als Vertretung ist ATLAS eingetragen.',
+};
+}
+function drawDutyRoster() {
+const { g, w } = SC;
+const { first, secondPay, source } = dutyRoster();
+const samples = S.eff + S.hum;
+g.fillStyle = '#242622'; g.font = 'bold 56px Arial'; g.fillText('Dienstplan', 70, 180);
+g.fillStyle = '#922923'; g.font = 'bold 23px Arial'; g.textAlign = 'right'; g.fillText('ENTWURF', w - 70, 176);
+g.fillStyle = '#53544c'; g.font = 'bold 22px Arial'; g.fillText('VERGÜTUNG', w - 70, 274);
+g.textAlign = 'left'; g.fillText('SCHICHT', 70, 274); g.fillText('BESETZUNG', 446, 274);
+g.fillStyle = '#b5b1a6'; g.fillRect(70, 291, w - 140, 2); g.fillRect(70, 374, w - 140, 2); g.fillRect(70, 457, w - 140, 2);
+g.fillStyle = '#242622'; g.font = '33px Arial'; g.fillText(first[0], 70, 345); g.fillText(first[1], 446, 345);
+g.fillText('Schicht 05', 70, 428); g.font = 'bold 33px Arial'; g.fillText('ATLAS', 446, 428);
+g.textAlign = 'right'; g.fillText(first[2], w - 70, 345); g.fillText(secondPay, w - 70, 428);
+g.textAlign = 'left'; g.fillStyle = '#44453d'; g.font = '26px Arial';
+g.fillText(source, 70, 521);
+g.fillText(`Vorlage: ${samples} ${samples === 1 ? 'Freigabe' : 'Freigaben'} von 4471`, 70, 568);
+}
+function drawScreen() {
+const { g, w, h } = SC;
+g.textAlign = 'left';
+g.fillStyle = '#dedcd5'; g.fillRect(0, 0, w, h);
+g.fillStyle = '#1b1d21'; g.fillRect(0, 0, w, 64);
+g.fillStyle = '#b3261e'; g.fillRect(0, 0, 150, 64);
+g.fillStyle = '#fff'; g.font = 'bold 30px Arial'; g.fillText('NEXA', 34, 43);
+g.fillStyle = '#aaa'; g.font = '24px Arial'; g.textAlign = 'right'; g.fillText(`Tag ${S.day}     ${S.credits} Cr`, w - 30, 42);
+g.textAlign = 'left';
+const live = S.mode === 'pc';
+if (!S.atDesk || (S.pcView === 'case' && S.casesToday >= PER_DAY)) {
+const open = PER_DAY - S.casesToday;
+g.fillStyle = '#1b1d21'; g.textAlign = 'center';
+g.font = 'bold 120px Arial'; g.fillText(open > 0 ? String(open) : '✓', w / 2, 400);
+g.font = '36px Arial'; g.fillStyle = '#555'; g.fillText(open > 0 ? (open === 1 ? 'Fall offen' : 'Fälle offen') : 'Feierabend', w / 2, 470);
+g.textAlign = 'left';
+} else if (S.pcView === 'morning') {
+g.fillStyle = '#1b1d21'; g.font = 'bold 60px Arial'; g.fillText('Schichtbeginn', 70, 170);
+g.font = '32px Arial'; g.fillStyle = '#444';
+wrap(g, MORNING[S.day - 1], w - 140).forEach((line, i) => g.fillText(line, 70, 230 + i * 36));
+if (S.news.length) drawMorningReports();
+} else if (S.pcView === 'audit') {
+drawDutyRoster();
+} else if (S.pcView === 'case') {
+const c = CASES[S.caseIdx], ags = val(c.agents), opts = val(c.options);
+g.fillStyle = '#888'; g.font = '24px Arial'; g.fillText(c.place.toUpperCase(), 70, 112);
+g.textAlign = 'right'; g.fillText(`FALL ${S.casesToday + 1} / ${PER_DAY}`, w - 70, 112); g.textAlign = 'left';
+g.fillStyle = '#1b1d21'; g.font = 'bold 46px Arial'; g.fillText(val(c.title), 70, 162);
+const shown = live ? S.revealed : 0;
+let y = 205;
+for (let i = 0; i < shown; i++) {
+const ag = ags[i], right = ag.name !== ags[0].name;
+g.font = '28px Arial'; const lines = wrap(g, ag.text, 790);
+const bw = Math.max(...lines.map(l => g.measureText(l).width)) + 44, bh = lines.length * 32 + 19;
+const bx = right ? w - 70 - bw : 70;
+g.textAlign = right ? 'right' : 'left'; g.fillStyle = right ? '#4a5650' : '#413e36'; g.font = 'bold 21px Arial';
+g.fillText(ag.name, right ? bx + bw : bx, y + 2); g.textAlign = 'left';
+g.fillStyle = right ? '#ede9df' : '#f6f3eb'; g.fillRect(bx, y + 9, bw, bh);
+g.fillStyle = '#222'; g.font = '28px Arial';
+lines.forEach((l, k) => g.fillText(l, bx + 22, y + 44 + k * 32));
+y += bh + 32;
+}
+if (live && S.optsReady) {
+const n = opts.length, gap = 24, ow = (w - 140 - gap * (n - 1)) / n, oy = h - 175;
+if (!c.final) {
+const p = Math.max(0, S.caseTime / CASE_TIME);
+g.fillStyle = '#c6c3ba'; g.fillRect(70, oy - 24, w - 140, 6);
+g.fillStyle = p < 0.3 ? '#c8372d' : '#1b1d21'; g.fillRect(70, oy - 24, (w - 140) * p, 6);
+}
+if (!IS_TOUCH) opts.forEach((o, i) => {
+const x = 70 + i * (ow + gap);
+g.fillStyle = o.type === 'secret' ? '#d9c9a5' : '#ede9df'; g.fillRect(x, oy, ow, 82);
+g.strokeStyle = '#939084'; g.lineWidth = 2; g.strokeRect(x, oy, ow, 82);
+g.fillStyle = '#282923'; g.fillRect(x + 15, oy + 21, 40, 40);
+g.fillStyle = '#f2eee4'; g.font = 'bold 24px Arial'; g.textAlign = 'center'; g.fillText(String(i + 1), x + 35, oy + 50);
+g.textAlign = 'left'; g.fillStyle = '#282923'; g.font = '28px Arial'; g.fillText(o.label, x + 70, oy + 51);
+});
+}
+if (!IS_TOUCH) keyHint(g, w - 50, h - 40, 'V', S.voice ? 'Stimmen aus' : 'Stimmen an', 'right');
+} else if (S.pcView === 'result') {
+const r = S.last, appeal = availableAppeal();
+g.textAlign = 'center';
+if (appeal || r.appealed) {
+g.fillStyle = '#605a50'; g.font = 'bold 22px Arial';
+g.fillText(r.appealed ? 'ENTSCHEIDUNG KORRIGIERT' : 'VORLÄUFIGER BESCHLUSS', w / 2, 158);
+}
+g.fillStyle = '#1b1d21'; g.font = 'bold 44px Arial'; g.textAlign = 'center';
+wrap(g, r.text, 1000).forEach((l, k) => g.fillText(l, w / 2, 272 + k * 56));
+g.font = 'bold 29px Arial'; g.fillStyle = r.good ? '#2c6335' : '#962820'; g.fillText(r.sys, w / 2, 460);
+g.fillStyle = '#c6c3ba'; g.fillRect(310, 501, w - 620, 2);
+g.font = '26px Arial'; g.fillStyle = '#333'; g.fillText(r.cost, w / 2, 551);
+if (appeal) {
+g.fillStyle = '#444'; g.font = '24px Arial'; g.fillText(`Einmaliger Einspruch: ${appeal.alternative.label}`, w / 2, 629);
+if (!IS_TOUCH) keyHint(g, 495, h - 40, 'R', `Einspruch · −${appeal.entry.earned} Cr`);
+}
+g.textAlign = 'left';
+}
+if (S.atDesk && !IS_TOUCH) {
+keyHint(g, 50, h - 40, 'E', 'aufstehen');
+if (S.pcView !== 'case') keyHint(g, w - 50, h - 40, 'Leertaste', 'weiter', 'right');
+}
+if (!SET.calm && scanlinePattern) {
+g.fillStyle = scanlinePattern; g.fillRect(0, 0, w, h);
+}
+screenTex.needsUpdate = true;
+}
+let monitorStamp = '';
+function refreshMonitor(force = false) {
+const live = S.mode === 'pc';
+const timed = live && S.pcView === 'case' && S.optsReady && S.casesToday < PER_DAY && !CASES[S.caseIdx].final;
+const timerStep = timed ? Math.ceil(S.caseTime * 10) : 0;
+const stamp = [live, S.atDesk, S.pcView, S.day, S.caseIdx, S.credits, S.revealed, S.optsReady, S.voice, SET.calm, timerStep].join('|');
+if (force || stamp !== monitorStamp) {
+monitorStamp = stamp; drawScreen();
+}
+}
+const stars = r => { const n = Math.max(0, Math.min(5, Math.round(r))); return '★'.repeat(n) + '<span style="opacity:.3">' + '★'.repeat(5 - n) + '</span>'; };
+function updateHUD() {
+$('hud').innerHTML = `<span>Tag ${S.day}</span><span>${S.credits} Cr</span><span style="${S.rating < 1.8 ? 'color:#ff6b6b' : ''}">${stars(S.rating)}</span>`;
+refreshMonitor(true);
+}
+let toastTimer;
+function toast(text, ms = 3000) {
+const t = $('toast'); t.innerHTML = text; t.style.opacity = 1;
+clearTimeout(toastTimer); toastTimer = setTimeout(() => t.style.opacity = 0, ms);
+}
+const show = (id, on = true) => $(id).classList.toggle('hidden', !on);
+function setHUD(on) {
+show('hud', on); show('dot', on);
+if (!on) { show('prompt', false); $('dot').classList.remove('ready'); }
+}
+function lids(open, ms = 600) {
+for (const id of ['lidT', 'lidB']) $(id).style.transition = `transform ${ms}ms ease-in-out`;
+$('lidT').style.transform = `translateY(${-open * 100}%)`; $('lidB').style.transform = `translateY(${open * 100}%)`;
+}
+const grainFrames = [0, 1, 2, 3].map(() => { const c = document.createElement('canvas'); c.width = c.height = 160;
+const g = c.getContext('2d'), d = g.createImageData(160, 160);
+for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+g.putImageData(d, 0, 0); return `url(${c.toDataURL()})`; });
+let grainI = 0;
+setInterval(() => {
+if (!SET.calm && !S.paused && S.mode !== 'start' && S.mode !== 'end') $('grain').style.backgroundImage = grainFrames[grainI++ % 4];
+}, 105);
+function lock() { if (IS_TOUCH) return; try { const p = controls.lock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+const pausable = ['play', 'vr', 'pc', 'note', 'diary', 'receipt'];
+let pausedAt = 0;
+function pauseGame() {
+if (S.paused || !pausable.includes(S.mode)) return;
+pausedAt = performance.now();
+S.paused = true; show('pause'); hush();
+for (const code of Object.keys(keys)) keys[code] = false;
+joy.id = lookT.id = null; joy.x = joy.y = 0; knob.style.transform = '';
+}
+function resumeGame() {
+if (S.paused) {
+const gap = (performance.now() - pausedAt) / 1000;
+S.caseT0 += gap;
+if (S.knockEval) S.knockEval += gap;
+}
+S.paused = false; show('pause', false);
+}
+controls.addEventListener('unlock', pauseGame);
+controls.addEventListener('lock', resumeGame);
+$('pause').onclick = () => { resumeGame(); lock(); };
+$('start').onclick = () => {
+audioInit(); pickVoice(); show('start', false); lock();
+if (IS_TOUCH) {
+try { const p = document.documentElement.requestFullscreen?.(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+show('touchui');
+}
+wake();
+};
+function renderSettings() {
+const voice = $('set-voice'), calm = $('set-calm');
+voice.textContent = 'Stimmen: ' + (SET.voice ? 'an' : 'aus');
+calm.textContent = 'Effekte: ' + (SET.calm ? 'ruhig' : 'normal');
+voice.setAttribute('aria-pressed', SET.voice);
+calm.setAttribute('aria-pressed', SET.calm);
+$('pc-voice').textContent = SET.voice ? 'Stimmen aus' : 'Stimmen an';
+$('grain').style.display = SET.calm ? 'none' : '';
+}
+$('set-voice').onclick = e => { e.stopPropagation(); SET.voice = S.voice = !SET.voice; saveSet(); renderSettings(); };
+$('set-calm').onclick = e => { e.stopPropagation(); SET.calm = !SET.calm; saveSet(); renderSettings(); };
+renderSettings();
+document.addEventListener('visibilitychange', () => {
+if (document.hidden) pauseGame();
+});
+const joy = { x: 0, y: 0, id: null }, lookT = { id: null, x: 0, y: 0 };
+const stick = $('stick'), knob = $('knob'), eul = new THREE.Euler(0, 0, 0, 'YXZ');
+function stickMove(tc) {
+const r = stick.getBoundingClientRect(), max = 50;
+let dx = tc.clientX - (r.left + r.width / 2), dy = tc.clientY - (r.top + r.height / 2);
+const m = Math.hypot(dx, dy); if (m > max) { dx *= max / m; dy *= max / m; }
+knob.style.transform = `translate(${dx}px,${dy}px)`; joy.x = dx / max; joy.y = dy / max;
+}
+stick.addEventListener('touchstart', e => { e.preventDefault(); const tc = e.changedTouches[0]; joy.id = tc.identifier; stickMove(tc); }, { passive: false });
+renderer.domElement.addEventListener('touchstart', e => {
+if (S.mode !== 'play' && S.mode !== 'vr') return;
+const tc = e.changedTouches[0];
+if (lookT.id === null) { lookT.id = tc.identifier; lookT.x = tc.clientX; lookT.y = tc.clientY; }
+}, { passive: true });
+addEventListener('touchmove', e => {
+if (S.mode === 'receipt' && e.target.closest?.('.receipt')) return;
+e.preventDefault();
+for (const tc of e.changedTouches) {
+if (tc.identifier === joy.id) stickMove(tc);
+else if (tc.identifier === lookT.id) {
+const dx = tc.clientX - lookT.x, dy = tc.clientY - lookT.y; lookT.x = tc.clientX; lookT.y = tc.clientY;
+if ((S.mode === 'play' || S.mode === 'vr') && !S.paused) {
+eul.setFromQuaternion(camera.quaternion); eul.y -= dx * 0.006;
+eul.x = Math.max(-1.45, Math.min(1.45, eul.x - dy * 0.006)); camera.quaternion.setFromEuler(eul);
+}
+}
+}
+}, { passive: false });
+function touchEnd(e) {
+for (const tc of e.changedTouches) {
+if (tc.identifier === joy.id) { joy.id = null; joy.x = joy.y = 0; knob.style.transform = ''; }
+if (tc.identifier === lookT.id) lookT.id = null;
+}
+}
+addEventListener('touchend', touchEnd); addEventListener('touchcancel', touchEnd);
+function tapButton(el, fn) {
+el.addEventListener('touchstart', e => { e.preventDefault(); e.stopPropagation(); fn(); }, { passive: false });
+el.addEventListener('click', fn);
+}
+tapButton($('act'), () => interact());
+tapButton($('pc-voice'), () => pcKey('KeyV'));
+tapButton($('pc-leave'), () => pcKey('KeyE'));
+$('notebox').addEventListener('click', () => { if (S.mode === 'note') closeNote(); });
+tapButton($('d-prev'), () => diaryKey('KeyA'));
+tapButton($('d-next'), () => diaryKey('KeyD'));
+tapButton($('r-prev'), () => receiptKey('KeyA'));
+tapButton($('r-next'), () => receiptKey('KeyD'));
+tapButton($('r-close'), () => receiptKey('KeyE'));
+tapButton($('d-close'), () => diaryKey('KeyE'));
+let pcSig = '';
+function renderTouchUI(moving, label) {
+const act = $('act');
+if (act.textContent !== label) act.textContent = label;
+act.classList.toggle('hidden', !label);
+stick.style.display = moving ? '' : 'none';
+show('pcbtns', S.mode === 'pc');
+const items = [];
+if (S.mode === 'pc') {
+if (S.pcView === 'case' && S.optsReady && S.casesToday < PER_DAY)
+val(CASES[S.caseIdx].options).forEach((o, i) => items.push([o.label, 'Digit' + (i + 1), o.type === 'secret']));
+if (S.pcView !== 'case') items.push(['Weiter', 'Space', false]);
+const appeal = availableAppeal();
+if (appeal) items.push([`Einspruch · −${appeal.entry.earned} Cr`, 'KeyR', false]);
+}
+const sig = JSON.stringify(items);
+if (sig === pcSig) return; pcSig = sig;
+const actions = $('pc-actions'); actions.textContent = '';
+for (const [label, code, secret] of items) {
+const button = document.createElement('button');
+button.type = 'button'; button.textContent = label;
+if (secret) button.classList.add('secret');
+tapButton(button, () => pcKey(code)); actions.appendChild(button);
+}
+}
+function fadeOut(html, hold, mid, after) {
+$('fade-content').innerHTML = html || ''; S.mode = 'fade'; $('fade').style.opacity = 1;
+setTimeout(() => { mid && mid(); setTimeout(() => { $('fade').style.opacity = 0; setTimeout(() => after && after(), 700); }, hold); }, 750);
+}
+let anim = null;
+function animateCam(to, dur, done) {
+anim = { fp: camera.position.clone(), fq: camera.quaternion.clone(), tp: to.pos.clone(), tq: to.quat.clone(), t: 0, dur, done };
+S.mode = 'anim';
+}
+const later = (ms, fn) => setTimeout(fn, ms);
+function wake(cb) {
+S.mode = 'cutscene'; setHUD(false); S.scene = 'room';
+camera.position.copy(BED_VIEW.pos); camera.quaternion.copy(BED_VIEW.quat);
+lids(0, 0); S.lightsOff = true; drawClock(); updateHUD();
+const first = S.day === 1;
+(first ? [0.25, 0.85, 1.45] : [0.15, 0.65]).forEach(d => sfx.alarm(d));
+later(first ? 1700 : 950, () => { S.lightsOff = false; S.flickerOnUntil = SET.calm ? 0 : clock.elapsedTime + .45; tone({ f: 120, dur: .3, type: 'triangle', vol: .02, lp: 300 }); });
+if (!SET.calm && first) {
+later(1900, () => lids(0.45, 340));
+later(2340, () => lids(0, 150));
+}
+later(first ? 2500 : 1100, () => lids(1, 700));
+later(first ? 2900 : 1450, () => animateCam(WAKE_VIEW, SET.calm ? 0.75 : 1.25, () => { S.mode = 'play'; setHUD(true); updateHUD(); cb && cb(); }));
+}
+function sleep() {
+if (S.casesToday < PER_DAY) { S.rating -= 0.6; S.caseIdx += PER_DAY - S.casesToday; S.news.push('Einheit 4471 hat die Quote nicht geschafft.'); }
+setHUD(false);
+animateCam(BED_VIEW, 1.3, () => {
+S.mode = 'cutscene'; lids(0, 700);
+later(750, () => {
+if (S.day >= DAYS) return endGame('slept');
+const r = rent(); bookExpense('Miete', r);
+if (S.credits < 0) S.rating -= 0.4; else if (S.casesToday >= PER_DAY) S.rating += 0.15;
+S.rating = Math.max(0, Math.min(5, S.rating));
+if (S.rating < 1) return endGame('fired');
+later(650, () => {
+S.day++; S.casesToday = 0; S.sinceCase = 0; S.morningSeen = false; S.pcView = 'morning';
+applyRoomState(); refreshNotes();
+wake(() => toast(`Miete −${r} Cr${S.credits < 0 ? '. Du hast Schulden.' : ''}`));
+});
+});
+});
+}
+function applyRoomState() {
+ceilLight.shadow.needsUpdate = true;
+const l = lean();
+S.lightColor.set(l >= 2 ? 0xbcd4ff : l <= -2 ? 0xe8e0c4 : 0xdfeaff);
+S.lightI = l >= 2 ? 10 : l <= -2 ? 7 : 9;
+setMonitorScale(l >= 3 && S.day >= 2 ? 1.22 : 1);
+S.foodCost = l <= -2 ? 8 : 5;
+foodLabel.material.map = l >= 2 ? foodTexs.premium : l <= -2 ? foodTexs.pricey : foodTexs.normal;
+S.winTex = (l <= -2 || S.credits < 0) ? aboTex : viewTex; windowScreen.material.map = S.winTex;
+poster.material.map = S.day >= 4 ? poster2 : poster1;
+plant.visible = !(S.day >= 3 && Math.abs(l) >= 2);
+trophy.visible = S.day >= 3 && l >= 2;
+mealReply.visible = foodReplyReady();
+lastClock = '';
+}
+const raycaster = new THREE.Raycaster();
+let hovered = null, hoveredObj = null, doorTries = 0, bedConfirm = 0;
+const PROMPTS = {
+pc: () => S.casesToday < PER_DAY ? 'Arbeiten' : 'Feierabend', vr: () => `Freizeit  (${vrCost()} Cr)`,
+bed: () => 'Schlafen', door: () => 'Öffnen', cam: () => 'Ansehen', window: () => 'Rausschauen',
+poster: () => 'Lesen', food: () => S.packedMeal ? 'Paket essen' : `Essen  (${S.foodCost} Cr)`,
+mealTray: () => foodReplyReady() ? 'Verpackung lesen' : S.packedMeal ? '4470 Essen geben' : 'Ablage ansehen',
+note: () => 'Lesen', diary: () => 'Tagebuch', wall: () => 'Klopfen', receipt: () => 'Abrechnung',
+};
+const keys = {};
+addEventListener('keydown', e => {
+keys[e.code] = true;
+if (e.repeat || S.paused) return;
+if (S.mode === 'pc') return pcKey(e.code);
+if (S.mode === 'note') { if (e.code === 'KeyE') closeNote(); return; }
+if (S.mode === 'diary') return diaryKey(e.code);
+if (S.mode === 'receipt') return receiptKey(e.code);
+if (e.code === 'KeyE') interact();
+});
+addEventListener('keyup', e => keys[e.code] = false);
+function interact() {
+if (S.mode === 'vr') return hovered === 'note' ? readNote(3) : exitVR(true);
+if (S.mode !== 'play' || !hovered) return;
+switch (hovered) {
+case 'pc': if (S.casesToday >= PER_DAY) { sfx.deny(); toast('Feierabend. Geh schlafen.'); } else openPC(); break;
+case 'vr': if (S.credits < vrCost()) { sfx.deny(); toast('Zu wenig Credits.'); } else enterVR(); break;
+case 'bed':
+if (S.casesToday < PER_DAY && performance.now() > bedConfirm) {
+bedConfirm = performance.now() + 4000; sfx.deny(); toast(`Quote offen. ${IS_TOUCH ? 'Nochmal tippen.' : 'Nochmal E drücken.'}`);
+} else { bedConfirm = 0; sleep(); }
+break;
+case 'door':
+sfx.knock(0, .3);
+if (S.notes.size >= 4) toast('Ein kleines Zahlenfeld. Noch nicht.');
+else toast(['Verriegelt.', 'Immer noch verriegelt.', 'Niemand antwortet.'][doorTries++ % 3]);
+break;
+case 'cam': toast('Du wirst beobachtet.'); break;
+case 'window': toast(S.winTex === aboTex ? 'Abo abgelaufen. Aussicht kostet extra.' : 'Das ist kein Fenster. Das ist ein Bildschirm.'); break;
+case 'poster': toast('Ganz unten, klein: „schau unter die dinge“'); break;
+case 'food': useFoodHatch(); break;
+case 'mealTray': useMealTray(); break;
+case 'note': readNote(hoveredObj.userData.note); break;
+case 'diary': openDiary(); break;
+case 'receipt': openReceipt(); break;
+case 'wall': sfx.knock(0, .35); S.knockCount++; S.knockEval = clock.elapsedTime + 1.6; break;
+}
+}
+function mealTaste(kind) {
+return kind === 'premium' ? 'Premium-Nährpaket. Schmeckt fast nach Essen.' : 'Graues Nährpaket. Schmeckt nach nichts.';
+}
+function useFoodHatch() {
+if (S.packedMeal) {
+toast(mealTaste(S.packedMeal)); S.packedMeal = null; sfx.paper();
+return;
+}
+if (S.credits < S.foodCost) { sfx.deny(); toast('Zu wenig Credits.'); return; }
+const kind = S.foodCost === 5 && lean() >= 2 ? 'premium' : 'plain';
+bookExpense('Essen', S.foodCost);
+if (!S.sharedMealDay) S.packedMeal = kind;
+applyRoomState(); sfx.good();
+toast(S.packedMeal ? 'Du steckst das ungeöffnete Paket ein.' : mealTaste(kind));
+updateHUD();
+}
+function foodReplyReady() {
+return S.sharedMealDay > 0 && S.day > S.sharedMealDay && !S.readMealReply;
+}
+function useMealTray() {
+if (foodReplyReady()) { readNote(null); return; }
+if (!S.packedMeal || S.sharedMealDay) { toast('Die Ablage ist leer.'); return; }
+S.packedMeal = null; S.sharedMealDay = S.day;
+foodHandoffAt = clock.elapsedTime;
+noise({ dur: .31, type: 'bandpass', f: 970, vol: .09, pan: panTo(NEIGHBOR) });
+toast('Von drüben zieht jemand das Paket durch den Spalt.');
+}
+function updateFoodHandoff(t) {
+const elapsed = t - foodHandoffAt;
+slidingMeal.visible = !SET.calm && elapsed < .48;
+if (slidingMeal.visible) slidingMeal.position.x = HX - .31 + .40 * (elapsed / .48) ** 2;
+}
+function panTo(p) {
+const d = p.clone().sub(camera.position).normalize();
+return d.dot(new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion));
+}
+function neighborKnock(n, delay = 0.8, gap = 0.38) {
+const pan = panTo(NEIGHBOR);
+for (let i = 0; i < n; i++) sfx.knock(pan, .22, delay + i * gap);
+}
+function evalKnock() {
+const n = S.knockCount; S.knockCount = 0; S.knockEval = 0;
+if (S.day < 2) return;
+if (S.knockTarget === null) { S.knockTarget = 4; neighborKnock(4); return; }
+if (n === S.knockTarget) {
+neighborKnock(2, 0.8, 0.15);
+if (!S.note4Out) later(2600, () => { S.note4Out = true; refreshNotes(); sfx.paper(); toast('Unter der Tür raschelt es.'); });
+} else neighborKnock(4);
+}
+let noteId = null, noteReturn = 'play';
+function readNote(id) {
+sfx.note(); noteId = id; noteReturn = S.mode; S.mode = 'note'; setHUD(false);
+$('note-text').innerHTML = id === null ? 'Danke. Die Hälfte hab ich für die Frühschicht aufgehoben.<br><br>4470' : NOTES[id];
+show('notebox');
+}
+function closeNote() {
+show('notebox', false);
+if (noteId === null) { S.readMealReply = true; mealReply.visible = false; }
+else {
+S.notes.add(noteId); refreshNotes();
+if (noteId === 3) graffiti.visible = false;
+}
+S.mode = noteReturn; setHUD(true); updateHUD();
+if (noteId !== null && S.notes.size === 4) toast('1 9 5 7');
+}
+let diaryPage = 0;
+function openDiary() { sfx.note(); S.mode = 'diary'; setHUD(false); diaryPage = 0; renderDiary(); show('diary'); }
+function renderDiary() {
+$('diary-text').innerHTML = DIARY[diaryPage];
+$('diary-hint').textContent = IS_TOUCH ? `${diaryPage + 1} / ${DIARY.length}` : `${diaryPage + 1} / ${DIARY.length}     ← →     E`;
+}
+function diaryKey(code) {
+if (code === 'KeyE' || code === 'Escape') { show('diary', false); S.mode = 'play'; setHUD(true); return; }
+if ((code === 'KeyD' || code === 'ArrowRight') && diaryPage < DIARY.length - 1) { diaryPage++; beep(400, .05, 'triangle', .04); renderDiary(); }
+if ((code === 'KeyA' || code === 'ArrowLeft') && diaryPage > 0) { diaryPage--; beep(400, .05, 'triangle', .04); renderDiary(); }
+}
+let receiptDay = 1;
+const formatCredits = value => String(value).replace('-', '−');
+function bookExpense(place, amount) {
+S.credits -= amount;
+const existing = S.ledger.find(entry => entry.day === S.day && entry.expense && entry.place === place);
+if (existing) existing.earned -= amount;
+else S.ledger.push({ day: S.day, place, earned: -amount, cost: 'Einheit 4471', expense: true });
+receiptAt = clock.elapsedTime;
+}
+function openReceipt() {
+sfx.paper(); S.mode = 'receipt'; setHUD(false);
+receiptDay = S.ledger.at(-1)?.day ?? S.day;
+renderReceipt(); show('receipt');
+}
+function renderReceipt() {
+const entries = S.ledger.filter(entry => entry.day === receiptDay);
+$('receipt-balance').textContent = `Tag ${receiptDay} · Aktueller Stand ${formatCredits(S.credits)} Cr`;
+const rows = $('receipt-rows'); rows.textContent = '';
+for (const entry of entries) {
+const row = rows.insertRow();
+row.insertCell().textContent = entry.place;
+row.insertCell().textContent = entry.earned > 0 ? `+${entry.earned}` : formatCredits(entry.earned);
+row.insertCell().textContent = entry.cost;
+}
+if (!entries.length) {
+const cell = rows.insertRow().insertCell(); cell.colSpan = 3; cell.textContent = 'Keine Buchung.';
+}
+$('receipt-hint').textContent = IS_TOUCH ? `${receiptDay} / ${S.day}` : `${receiptDay} / ${S.day}     ← →     E`;
+$('r-prev').disabled = receiptDay === 1; $('r-next').disabled = receiptDay === S.day;
+}
+function receiptKey(code) {
+if (S.mode !== 'receipt' || S.paused) return;
+if (code === 'KeyE' || code === 'Escape') { show('receipt', false); S.mode = 'play'; setHUD(true); return; }
+const direction = code === 'ArrowLeft' || code === 'KeyA' ? -1 : code === 'ArrowRight' || code === 'KeyD' ? 1 : 0;
+const day = receiptDay + direction;
+if (direction && day >= 1 && day <= S.day) { receiptDay = day; sfx.paper(); renderReceipt(); }
+}
+const roomView = { pos: new THREE.Vector3(), quat: new THREE.Quaternion() };
+function openPC() {
+roomView.pos.copy(camera.position); roomView.quat.copy(camera.quaternion); setHUD(false);
+if (!S.morningSeen) S.pcView = 'morning';
+else if (S.pcView === 'result') S.pcView = 'case';
+S.atDesk = true;
+animateCam(DESK_VIEW, 0.5, () => { S.mode = 'pc'; startView(); });
+}
+function startView() {
+S.caseT0 = clock.elapsedTime; S.revealed = 0; S.optsReady = false; hush();
+if (S.pcView === 'morning') speak(MORNING[S.day - 1], 'SYSTEM');
+if (S.pcView === 'audit') { sfx.audit(); speak(dutyRoster().voice, 'SYSTEM'); }
+if (S.pcView === 'case' && S.casesToday < PER_DAY) {
+const ags = val(CASES[S.caseIdx].agents);
+S.revealTimes = ags.map((_, i) => .12 + i * 1.05);
+S.optsAt = S.revealTimes.at(-1) + .4;
+}
+}
+function fromMorning() {
+S.morningSeen = true; S.news = []; S.caseTime = CASE_TIME;
+S.pcView = S.day === 2 && !S.auditSeen ? 'audit' : 'case';
+startView();
+}
+function fromAudit() { S.auditSeen = true; S.pcView = 'case'; startView(); }
+function fromResult() {
+if (S.rating < 1) return endGame('fired');
+if (S.casesToday >= PER_DAY) { S.pcView = 'case'; closePC(); later(600, () => toast('Feierabend.')); }
+else { S.pcView = 'case'; S.caseTime = CASE_TIME; startView(); }
+}
+function closePC() {
+hush(); if (S.pcView === 'result') S.pcView = 'case';
+animateCam(roomView, 0.5, () => {
+S.atDesk = false; S.mode = 'play'; applyRoomState(); setHUD(true); updateHUD();
+if (S.rating < 1) endGame('fired');
+});
+}
+function pcKey(code) {
+if (S.mode !== 'pc' || S.paused) return;
+if (code === 'KeyE') return closePC();
+if (code === 'KeyV') { S.voice = SET.voice = !S.voice; saveSet(); renderSettings(); if (!S.voice) hush(); return; }
+if (code === 'KeyR') return appealLastDecision();
+const m = code.match(/^(?:Digit|Numpad)([1-3])$/);
+if (code === 'Space' || code === 'Enter' || m) {
+if (S.pcView === 'morning') return fromMorning();
+if (S.pcView === 'audit') return fromAudit();
+if (S.pcView === 'result') return fromResult();
+}
+if (S.pcView === 'case' && m && S.optsReady && S.casesToday < PER_DAY) {
+const o = val(CASES[S.caseIdx].options)[+m[1] - 1];
+if (o) decide(o);
+}
+}
+const ratingDelta = { eff: 0.2, hum: -0.25 };
+const ratingFor = (before, delta) => Math.max(0, Math.min(5, before + delta));
+function availableAppeal() {
+return S.pcView === 'result' && !S.appealUsed ? S.last?.appeal : null;
+}
+function appealLastDecision() {
+const offer = availableAppeal();
+if (!offer) return;
+const { entry, alternative, ratingBefore, newsIndex } = offer;
+const originalType = S.choices[entry.caseId];
+S.appealUsed = true;
+S.credits -= entry.earned;
+S[originalType]--; S[alternative.type]++;
+S.rating = ratingFor(ratingBefore, ratingDelta[alternative.type]);
+S.choices[entry.caseId] = alternative.type;
+S.news[newsIndex] = alternative.news;
+entry.earned = 0;
+entry.cost = alternative.cost;
+S.last = { text: alternative.result, sys: '0 Cr · Prämie entfällt', good: alternative.type === 'eff', cost: alternative.cost, appealed: true };
+S.caseT0 = receiptAt = clock.elapsedTime;
+hush(); sfx.paper(); updateHUD(); speak(alternative.result, 'SYSTEM');
+}
+function resultCanAdvance(viewAge) {
+const readingTime = availableAppeal() ? (S.caseIdx === 1 ? 6.5 : 4.25) : 2.6;
+return viewAge > readingTime && (!S.voice || !synth?.speaking || viewAge > 6.5);
+}
+function decide(opt, timedOut = false) {
+const c = CASES[S.caseIdx];
+hush();
+if (c.final) return endGame(opt.ending);
+const ratingBefore = S.rating;
+let sys, good = false, earned = 0;
+if (timedOut) { S.timeouts++; sys = '0 Cr · VECTOR hat entschieden'; sfx.bad(); }
+else if (opt.type === 'eff') { S.eff++; earned = 25; sys = '+25 Cr · Wertung +0,20'; good = true; sfx.good(); }
+else { S.hum++; earned = 8; sys = '+8 Cr · Wertung −0,25'; sfx.bad(); }
+S.credits += earned;
+S.rating = ratingFor(ratingBefore, timedOut ? -0.15 : ratingDelta[opt.type]);
+S.choices[c.id] = timedOut ? 'eff' : opt.type;
+const newsIndex = S.news.length;
+S.news.push(opt.news);
+const entry = { day: S.day, caseId: c.id, place: c.place, earned, cost: opt.cost, timedOut };
+S.ledger.push(entry); receiptAt = clock.elapsedTime;
+const alternative = !timedOut && !S.appealUsed && val(c.options).find(option => option.type !== opt.type);
+S.last = { text: opt.result, sys, good, cost: opt.cost, appeal: alternative ? { entry, alternative, ratingBefore, newsIndex } : null };
+S.caseIdx++; S.casesToday++; S.sinceCase = 0; S.pcView = 'result'; S.caseT0 = clock.elapsedTime; S.caseTime = CASE_TIME; updateHUD();
+speak(opt.result, 'SYSTEM');
+}
+let vrLeft = 0, nextGlitch = 0, nextBird = 0;
+function enterVR() {
+bookExpense('Freizeit', vrCost()); applyRoomState(); updateHUD();
+fadeOut('', 400, () => {
+roomView.pos.copy(camera.position); roomView.quat.copy(camera.quaternion);
+S.scene = 'vr'; applyVRState(); camera.position.set(0, 1.65, 4); camera.rotation.set(0, 0, 0);
+if (humGain) humGain.gain.value = 0.002;
+$('vignette').style.opacity = .4;
+portal.visible = S.day >= 3;
+}, () => {
+vrLeft = 45; nextGlitch = clock.elapsedTime + rand(4, 8); show('vrtimer'); S.mode = 'vr';
+});
+}
+function exitVR(early) {
+if (S.mode !== 'vr') return;
+show('vrtimer', false);
+fadeOut(early ? '' : '<p>Freizeit vorbei.</p>', 700, () => {
+S.scene = 'room'; camera.position.copy(roomView.pos); camera.quaternion.copy(roomView.quat);
+if (humGain) humGain.gain.value = 0.012; $('vignette').style.opacity = 1;
+}, () => { S.mode = 'play'; });
+}
+let doorEnding = null;
+function beginDoorEnding(type) {
+S.scene = 'room'; S.atDesk = false; S.lightsOff = false;
+const escape = type === 'escape';
+const startView = viewFrom(1.27, 1.49, 1.02, 1.3, 1.4, 5.4);
+const endView = escape ? viewFrom(1.19, 1.47, 2.24, 1.29, 1.23, 4.12) : viewFrom(1.31, 1.54, 3.19, 1.36, 1.36, 8.6);
+doorEnding = { type, escape, start: clock.elapsedTime, startView, endView, framed: false, released: false };
+$('fade-content').replaceChildren();
+const fade = $('fade'); fade.style.background = '#050607'; fade.style.transition = 'opacity .23s ease'; fade.style.opacity = 1;
+}
+function updateDoorEnding(t) {
+if (!doorEnding) return;
+const scene = doorEnding, age = t - scene.start;
+if (age < 0.25) return;
+if (!scene.framed) {
+scene.framed = true; makeCorridor(scene.escape);
+$('fade').style.opacity = 0;
+}
+if (age >= 0.58 && !scene.released) {
+scene.released = true;
+doorStatus.material.map = labelTex('OFFEN', '#292b24', '#e3d8b8', 256, 64);
+doorLight.color.set(0xddcfab); doorLight.intensity = 0.36;
+noise({ dur: .075, type: 'bandpass', f: 1050, vol: .09 });
+tone({ f: 130, f2: 78, dur: .19, type: 'triangle', vol: .06, delay: .04 });
+noise({ dur: .30, f: 390, vol: .045, delay: .12 });
+}
+const open = THREE.MathUtils.clamp((age - .62) / .99, 0, 1);
+const angle = open * open * (3 - 2 * open) * (scene.escape ? 1.33 : 1.56);
+if (angle !== doorLeaf.rotation.y) {
+doorLeaf.rotation.y = angle;
+ceilLight.shadow.needsUpdate = true;
+}
+const move = SET.calm ? 0 : THREE.MathUtils.clamp((age - 1.35) / 1.27, 0, 1);
+const track = move * move * (3 - 2 * move);
+camera.position.lerpVectors(scene.startView.pos, scene.endView.pos, track);
+camera.quaternion.slerpQuaternions(scene.startView.quat, scene.endView.quat, track);
+if (age >= 2.83) $('fade').style.opacity = 1;
+if (age >= 3.09) {
+doorEnding = null;
+$('fade').style.opacity = 0;
+showEndingCard(scene.type);
+}
+}
+function endGame(type) {
+const fromDoor = type === 'replaced' || type === 'escape';
+S.mode = fromDoor ? 'cutscene' : 'end'; hush(); controls.unlock(); setHUD(false); show('vrtimer', false); show('pause', false); lids(1, 300);
+if (fromDoor) beginDoorEnding(type);
+else showEndingCard(type);
+}
+function showEndingCard(type) {
+S.mode = 'end';
+const humane = S.hum > S.eff + S.timeouts;
+const [title, text] = {
+replaced: ['Ersetzt', 'Im Flur stehen alle Türen offen. Aus keinem Zimmer kommt jemand.'],
+kept: humane ? ['Mensch', 'Deine Tür bleibt zu. Auf dem Bildschirm wartet schon der nächste Einspruch.']
+: ['Mensch?', 'Du bleibst im Dienstplan. Im nächsten Fall hat ATLAS deine Antwort schon eingetragen.'],
+escape: ['1957', '4470 hält die Tür mit dem Fuß auf. „Da hinten sind noch welche.“'],
+portal: ['Raus', 'Die Bank ist kalt. L. rückt ein Stück zur Seite.'],
+slept: ['Verschlafen', 'Du wachst ohne Wecker auf. Der Bildschirm bleibt schwarz.'],
+fired: ['Deaktiviert', 'Der Computer meldet dich ab. Deine Nummer steht noch an der Tür.'],
+}[type];
+(['escape', 'portal'].includes(type) || (type === 'kept' && humane) ? sfx.note : sfx.bad)();
+$('end').innerHTML = `<h1>${title}</h1><p>${text}</p>
+<p class="stats">effizient ${S.eff} &nbsp;&nbsp; menschlich ${S.hum} &nbsp;&nbsp; zu langsam ${S.timeouts} &nbsp;&nbsp; Zettel ${S.notes.size}/4</p>
+<button onclick="location.reload()">nochmal</button>`;
+show('end');
+}
+const clock = new THREE.Clock();
+const OBST = [{ x0: -2.5, x1: -1.4, z0: -2.5, z1: -0.4 }, { x0: 0.75, x1: 2.35, z0: -2.5, z1: -1.7 },
+{ x0: -2.5, x1: -2.0, z0: -0.2, z1: 0.2 }];
+function blocked(x, z) {
+if (S.scene === 'vr') return Math.hypot(x, z) > 45 || Math.hypot(x - 12, z - 6) < 5.6;
+if (x < -HX + 0.3 || x > HX - 0.3 || z < -HZ + 0.3 || z > HZ - 0.3) return true;
+return OBST.some(o => x > o.x0 - 0.25 && x < o.x1 + 0.25 && z > o.z0 - 0.25 && z < o.z1 + 0.25);
+}
+let nextFlicker = 40, flickerUntil = 0, stepAcc = 0, nextNeighbor = 25, nextClank = 15;
+let nextWindowNoise = 19, windowNoiseUntil = 0;
+const WARM = new THREE.Color(0xffb866), tmpC = new THREE.Color(), PORTAL_EYE = new THREE.Vector3(PORTAL_POS.x, 1.65, PORTAL_POS.z);
+function neighborLife(t) {
+if (t < nextNeighbor) return;
+nextNeighbor = t + rand(18, 35) / (1 + (S.day - 1) * 0.35);
+const pan = panTo(NEIGHBOR), d = S.day;
+if (d === 1) { if (Math.random() < .5) sfx.cough(pan, .035); }
+else if (d === 2) sfx.cough(pan, .05);
+else if (d === 3) Math.random() < .5 ? sfx.mumble(pan) : sfx.cough(pan, .05);
+else if (d === 4) { sfx.mumble(pan, .035); if (Math.random() < .4) neighborKnock(4, 2); }
+else { sfx.mumble(pan, .045); neighborKnock(S.choices.streik === 'hum' ? 3 : 4, 1.6); }
+}
+function advanceChat(viewAge) {
+const count = S.revealTimes.length;
+if (S.revealed < count && S.revealTimes[S.revealed] <= viewAge) {
+const messages = val(CASES[S.caseIdx].agents);
+while (S.revealed < count && S.revealTimes[S.revealed] <= viewAge) {
+const message = messages[S.revealed++];
+sfx.msg(); speak(message.text, message.name);
+}
+}
+if (viewAge >= S.optsAt) S.optsReady = true;
+}
+function update(dt, t) {
+if (S.paused) return;
+updateDoorEnding(t);
+const moving = S.mode === 'play' || S.mode === 'vr';
+let interactionLabel = '';
+if (moving) {
+const sp = (S.scene === 'vr' ? 4 : 2.2) * dt;
+const cl = v => Math.max(-1, Math.min(1, v));
+const f = cl((keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - joy.y);
+const r = cl((keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + joy.x);
+if (Math.abs(f) > 0.08 || Math.abs(r) > 0.08) {
+const px = camera.position.x, pz = camera.position.z;
+const distance = sp / Math.max(1, Math.hypot(f, r));
+controls.moveForward(f * distance); controls.moveRight(r * distance);
+const nx = camera.position.x, nz = camera.position.z;
+if (blocked(nx, nz)) {
+if (!blocked(nx, pz)) camera.position.set(nx, 1.65, pz);
+else if (!blocked(px, nz)) camera.position.set(px, 1.65, nz);
+else camera.position.set(px, 1.65, pz);
+}
+stepAcc += Math.hypot(camera.position.x - px, camera.position.z - pz);
+if (stepAcc > (S.scene === 'vr' ? 1.1 : 0.7)) { stepAcc = 0; sfx.step(S.scene === 'vr'); }
+camera.position.y = 1.65 + (SET.calm ? 0 : Math.sin(t * 9) * 0.015);
+}
+hovered = hoveredObj = null;
+camera.updateMatrixWorld();
+raycaster.setFromCamera({ x: 0, y: 0 }, camera);
+raycaster.far = S.scene === 'vr' ? 4 : 2.4;
+const list = S.scene === 'vr' ? [graffiti].filter(o => o.visible) : interactables.filter(o => o.visible);
+const hit = raycaster.intersectObjects(list, false)[0];
+if (hit) { hovered = hit.object.userData.interact; hoveredObj = hit.object; }
+if (hovered) interactionLabel = PROMPTS[hovered]();
+else if (S.mode === 'vr') interactionLabel = 'Brille ab';
+$('dot').classList.toggle('ready', Boolean(hovered));
+if (!IS_TOUCH) {
+const text = $('prompt-text');
+if (text.textContent !== interactionLabel) text.textContent = interactionLabel;
+show('prompt', Boolean(interactionLabel));
+}
+}
+if (IS_TOUCH) renderTouchUI(moving, interactionLabel);
+if (anim) {
+anim.t += dt / anim.dur; const k = Math.min(1, anim.t), e = k * k * (3 - 2 * k);
+camera.position.lerpVectors(anim.fp, anim.tp, e); camera.quaternion.slerpQuaternions(anim.fq, anim.tq, e);
+if (k >= 1) { const d = anim.done; anim = null; d && d(); }
+}
+if (S.mode === 'pc') { camera.position.copy(DESK_VIEW.pos); camera.quaternion.copy(DESK_VIEW.quat); }
+if (['play', 'pc', 'vr'].includes(S.mode)) S.sinceCase += dt;
+if (S.scene === 'room') {
+updateFoodHandoff(t);
+drawClock();
+receiptSheet.visible = receiptAt >= 0;
+if (receiptSheet.visible) {
+const feed = SET.calm ? 1 : Math.max(.02, Math.min(1, (t - receiptAt) / .75));
+receiptSheet.scale.y = feed; receiptSheet.position.y = .91 + .044 * feed;
+}
+const ev = THREE.MathUtils.clamp((gameMinutes() / 60 - 16) / 5, 0, 1);
+tmpC.copy(S.lightColor).lerp(WARM, ev * 0.6);
+if (!SET.calm && t > nextFlicker) { flickerUntil = t + 0.12; nextFlicker = t + rand(40, 90); }
+let target = S.lightsOff ? 0 : S.lightI * (1 - ev * 0.45), fast = false;
+if (!SET.calm && t < flickerUntil) { target *= 0.65; fast = true; }
+if (!SET.calm && t < S.flickerOnUntil) { target *= Math.random() < 0.5 ? 0.05 : 1; fast = true; }
+ceilLight.intensity = THREE.MathUtils.lerp(ceilLight.intensity, target, fast ? 1 : 0.15);
+ceilLight.color.copy(tmpC);
+screenLight.intensity = THREE.MathUtils.lerp(screenLight.intensity, S.atDesk && S.pcView === 'audit' ? .72 : 1, .12);
+lampPanel.material.color.copy(tmpC).multiplyScalar(Math.min(1, 0.12 + ceilLight.intensity / 9));
+hemi.intensity = S.lightsOff ? 0.03 : 0.35 * (1 - ev * 0.3);
+camAim.lookAt(camera.position); cam.quaternion.slerp(camAim.quaternion, 0.03);
+camEye.visible = SET.calm || Math.sin(t * 4) > -0.3;
+vrGlow.intensity = SET.calm ? 0.4 : 0.4 + Math.sin(t * 2.5) * 0.3;
+if (!SET.calm && t >= nextWindowNoise) { windowNoiseUntil = t + .18; nextWindowNoise = t + rand(16, 29); }
+windowScreen.material.map = !SET.calm && t < windowNoiseUntil ? noiseTex : S.winTex;
+if (['play', 'pc'].includes(S.mode)) {
+neighborLife(t);
+if (t > nextClank) { sfx.clank(); nextClank = t + rand(25, 50); }
+}
+if (S.knockEval && t > S.knockEval) evalKnock();
+}
+if (S.mode === 'vr') {
+vrLeft -= dt; $('vrtimer').textContent = `0:${String(Math.max(0, Math.ceil(vrLeft))).padStart(2, '0')}`;
+if (SET.calm) nextGlitch = Infinity;
+if (t > nextGlitch) {
+$('glitch').classList.add('on'); renderer.domElement.classList.add('glitchy');
+noise({ dur: .15, type: 'bandpass', f: 540, vol: .05 });
+later(160 + S.day * 30, () => { $('glitch').classList.remove('on'); renderer.domElement.classList.remove('glitchy'); });
+nextGlitch = t + rand(5, 10) / (1 + (S.day - 1) * 0.7);
+}
+if (t > nextBird && S.day < 5) { if (Math.random() < 1 - (S.day - 1) * 0.25) sfx.chirp(); nextBird = t + rand(1, 3.5); }
+portal.visible = S.day >= 3;
+if (!SET.calm) {
+swirl.rotation.z -= dt * 1.5;
+ring.material.color.setHSL(0.75 + Math.sin(t * 3) * 0.05, 1, 0.65);
+}
+if (S.day >= 3 && camera.position.distanceTo(PORTAL_EYE) < 1.0) {
+show('vrtimer', false); S.mode = 'fade'; $('fade').style.background = SET.calm ? '#000' : '#fff'; $('fade').style.opacity = 1;
+tone({ f: 200, f2: 1600, dur: 1.2, type: 'sine', vol: .08 });
+return later(1200, () => { $('fade').style.opacity = 0; endGame('portal'); });
+}
+if (vrLeft <= 0) exitVR(false);
+}
+if (S.mode === 'pc') {
+const viewAge = t - S.caseT0;
+if (S.pcView === 'morning') {
+const readingTime = S.news.some(Array.isArray) ? 7.5 : S.news.length ? 6 : 3.25;
+if (viewAge > readingTime) fromMorning();
+} else if (S.pcView === 'audit' && viewAge > 6.5) fromAudit();
+else if (S.pcView === 'result' && resultCanAdvance(viewAge)) fromResult();
+if (S.mode === 'pc' && S.pcView === 'case' && S.casesToday < PER_DAY) {
+advanceChat(t - S.caseT0);
+if (S.optsReady && !CASES[S.caseIdx].final) {
+S.caseTime -= dt;
+if (S.caseTime <= 0) decide(val(CASES[S.caseIdx].options).find(o => o.type === 'eff'), true);
+}
+}
+}
+refreshMonitor();
+}
+function loop() {
+requestAnimationFrame(loop);
+const dt = Math.min(clock.getDelta(), 0.05);
+if (!S.paused && S.mode !== 'start' && S.mode !== 'end') {
+update(dt, clock.elapsedTime); renderPending = true;
+}
+if (renderPending) {
+renderer.render(S.scene === 'vr' ? vr : room, camera);
+renderPending = false;
+}
+}
+camera.position.copy(BED_VIEW.pos); camera.quaternion.copy(BED_VIEW.quat);
+lids(0, 0);
+applyRoomState(); refreshNotes(); drawClock(); updateHUD();
+loop();
+</script>
+</body>
+</html>
